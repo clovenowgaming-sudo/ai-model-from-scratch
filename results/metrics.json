@@ -1,0 +1,30 @@
+{
+  "config": {
+    "vocab_size": 256,
+    "block_size": 384,
+    "n_layer": 6,
+    "n_head": 6,
+    "n_embd": 384,
+    "dropout": 0.0
+  },
+  "parameters": 10884096,
+  "steps": 2500,
+  "tokens_seen": 15360000,
+  "lr_peak": 0.002,
+  "first_loss": 5.6539387702941895,
+  "final_train_loss": 1.1188523769378662,
+  "final_val_loss": 1.2076003313064576,
+  "best_val_loss": 1.2076003313064576,
+  "best_val_perplexity_bytes": 3.3454470480649374,
+  "corpus_bytes": {
+    "data/english.txt": 1924281556,
+    "data/code.txt": 781056414
+  },
+  "train_bytes": 2678284589,
+  "val_bytes": 27053381,
+  "elapsed_seconds": 6827.4,
+  "seconds_per_step": 2.731,
+  "tokens_per_second": 2249.8,
+  "device": "cpu",
+  "init_from": null
+}

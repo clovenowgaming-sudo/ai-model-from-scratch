@@ -1,0 +1,61 @@
+
+===== prompt (english) =====
+Once upon a time, there was a little
+----- generation -----
+Once upon a time, there was a little ball toy cat was horing all of the puppy. Then over inside and flew when she went interest the locks and turned and her friends. When they said, "That's okay, love to move you around the pen," she was exploring to her back and the flower her pensible. The ball nodded to the pensible.
+The flew puppy
+
+===== prompt (python) =====
+def fibonacci(n):
+    # return the nth fibonacci number
+
+----- generation -----
+def fibonacci(n):
+    # return the nth fibonacci number
+                                          #                                                                                                  path                                    # The number file                                                                                                      
+
+===== prompt (go) =====
+package main
+
+import "fmt"
+
+func main() {
+    fmt.Println(
+----- generation -----
+package main
+
+import "fmt"
+
+func main() {
+    fmt.Println() {
+         }
+
+                        g.to(ist, isolute.string)
+         "don't floate(measure isolute("utillo");
+        isolure.string.string("common");
+                               "float:
+              hhan switch exceptCommon.screate_struct measure isolute_isolute isolate a function_utfloat
+
+===== prompt (javascript) =====
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+console.log(
+----- generation -----
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+console.log("1.#Constexpr.appending_value = "exporty=show".a124)]
+
+
+
+pub fn glog()
+function("Log')]
+constexpr eindex", include = "constexpr eindexpr eindexfunctions.should {
+    false {
+    }
+    constexpr {
+     false if (expr == Functions,
+     constexpr == FILE: node->ExprNode->indexpr e:: nodeject.log->wait
