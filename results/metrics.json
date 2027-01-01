@@ -8,23 +8,23 @@
     "dropout": 0.0
   },
   "parameters": 10884096,
-  "steps": 3500,
-  "tokens_seen": 21504000,
-  "lr_peak": 0.001,
-  "first_loss": 1.2551015615463257,
-  "final_train_loss": 0.9005537033081055,
-  "final_val_loss": 0.9011899411678315,
-  "best_val_loss": 0.9011899411678315,
-  "best_val_perplexity_bytes": 2.4625316361961382,
+  "steps": 4000,
+  "tokens_seen": 24576000,
+  "lr_peak": 0.0008,
+  "first_loss": 0.9377162456512451,
+  "final_train_loss": 0.9527614116668701,
+  "final_val_loss": 0.8349462509155273,
+  "best_val_loss": 0.8349462509155273,
+  "best_val_perplexity_bytes": 2.30469016997124,
   "corpus_bytes": {
     "data/english.txt": 1944389035,
-    "data/code.txt": 2081023664
+    "data/code.txt": 2300148488
   },
-  "train_bytes": 3985158571,
-  "val_bytes": 40254128,
-  "elapsed_seconds": 9725.9,
-  "seconds_per_step": 2.779,
-  "tokens_per_second": 2211.0,
+  "train_bytes": 4202092147,
+  "val_bytes": 42445376,
+  "elapsed_seconds": 13038.1,
+  "seconds_per_step": 3.26,
+  "tokens_per_second": 1884.9,
   "device": "cpu",
   "init_from": "init-artifact/checkpoint.pt"
 }
