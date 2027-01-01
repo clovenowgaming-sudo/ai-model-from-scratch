@@ -109,9 +109,12 @@ jobs:
           FROM ./model.gguf
           TEMPLATE """{{ .Prompt }}"""
           PARAMETER stop "<|endoftext|>"
+          PARAMETER temperature 0.5
+          PARAMETER repeat_penalty 1.1
           EOF
           ollama create ai-model-test -f Modelfile 2>&1 | tee ollama_create.log
-          timeout 180 ollama run ai-model-test "$QUESTION" 2>&1 | tee ollama_output.txt
+          PROMPT=$(printf '<|user|>\n%s\n<|assistant|>\n' "$QUESTION")
+          timeout 180 ollama run ai-model-test "$PROMPT" 2>&1 | tee ollama_output.txt
 
       - name: Upload GGUF + transcripts
         if: always()
