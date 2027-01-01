@@ -108,8 +108,9 @@ def main():
         os.makedirs(tmp_dir, exist_ok=True)
         with open(code_path, "wb") as out:
             for i, (owner, repo, branch) in enumerate(CODE_REPOS):
-                # Last repo absorbs the remainder of the division.
-                quota = per_repo_base if i < len(CODE_REPOS) - 1 else cap
+                # Cumulative quota: after repo i, code.txt may hold up to
+                # (i+1) shares. Last repo absorbs the division remainder.
+                quota = per_repo_base * (i + 1) if i < len(CODE_REPOS) - 1 else cap
                 if out.tell() >= quota:
                     print(f"code cap reached, skipping {owner}/{repo}")
                     continue
