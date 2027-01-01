@@ -5,7 +5,10 @@ blocks, learned token+position embeddings, fused QKV projection, GELU
 MLP, tied LM head. llama.cpp supports exactly that architecture, so
 the mapping below follows llama.cpp's own conversion/gpt2.py:
 
-  * Linear weights are transposed (GGUF storage order), embeddings are not.
+  * Linear weights are NOT transposed: ours are nn.Linear [out, in],
+    unlike HF GPT-2's Conv1D [in, out] (which llama.cpp transposes).
+    The GGUF writer reverses dimensions in the tensor header, which
+    yields the [in, out] ggml dims the loader expects.
   * lm_head is tied to the token embedding, so no separate output tensor
     is written (llama.cpp duplicates token_embd for the output).
   * Our attention projections have no bias; llama.cpp's GPT-2 graph
@@ -113,15 +116,15 @@ def main():
         g = f"blk.{i}"
         add(f"{g}.attn_norm.weight", sd[f"{p}.ln_1.weight"])
         add(f"{g}.attn_norm.bias", sd[f"{p}.ln_1.bias"])
-        add(f"{g}.attn_qkv.weight", sd[f"{p}.attn.c_attn.weight"], transpose=True)
+        add(f"{g}.attn_qkv.weight", sd[f"{p}.attn.c_attn.weight"])
         add(f"{g}.attn_qkv.bias", bias_or_zero(f"{p}.attn.c_attn.bias", 3 * n_embd))
-        add(f"{g}.attn_output.weight", sd[f"{p}.attn.c_proj.weight"], transpose=True)
+        add(f"{g}.attn_output.weight", sd[f"{p}.attn.c_proj.weight"])
         add(f"{g}.attn_output.bias", bias_or_zero(f"{p}.attn.c_proj.bias", n_embd))
         add(f"{g}.ffn_norm.weight", sd[f"{p}.ln_2.weight"])
         add(f"{g}.ffn_norm.bias", sd[f"{p}.ln_2.bias"])
-        add(f"{g}.ffn_up.weight", sd[f"{p}.mlp.c_fc.weight"], transpose=True)
+        add(f"{g}.ffn_up.weight", sd[f"{p}.mlp.c_fc.weight"])
         add(f"{g}.ffn_up.bias", sd[f"{p}.mlp.c_fc.bias"])
-        add(f"{g}.ffn_down.weight", sd[f"{p}.mlp.c_proj.weight"], transpose=True)
+        add(f"{g}.ffn_down.weight", sd[f"{p}.mlp.c_proj.weight"])
         add(f"{g}.ffn_down.bias", sd[f"{p}.mlp.c_proj.bias"])
 
     writer.write_header_to_file()
