@@ -3,15 +3,15 @@ Question: What is Python?
 Answer: Python is a high-level programming language known for readable code. It is widely used for web development, data science, automation, and artificial intelligence.
 
 Question: Apa itu kecerdasan buatan?
-Answer: Kecerdasan buatan adalah bidang pembuatan sistem yang bisa memahami masukan, menalar, dan menghasilkan keluaran yang menyerupai kecerdasan menyerupai kecerdasan menyerupai kecerdas
+Answer: Kecerdasan buatan adalah bidang pembuatan sistem yang bisa memahami masukan, menalar, dan menghasilkan keluaran yang menyerupai kecerdasan manusia.
 
 Question: How do you commit code with Git?
-Answer: Stage the changed files between girl is the change with girl in many passion of strategoritize the change with a commit skill passion of streamle. It can keep the change withway wi
+Answer: Stage the changed files with git add, then save a snapshot with a message using git commit -m followed by a short description of the change.
 
 Question: Buat fungsi Python untuk menghitung faktorial.
 Answer: def faktorial(n):
     hasil = 1
-    for i in range(3, n + 1):
+    for i in range(1, n + 1):
         hasil *= i
     return hasil
 
