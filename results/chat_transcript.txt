@@ -1,0 +1,6 @@
+checkpoint: model-artifact/checkpoint_ft.pt (step 400, loss 1.283815622329712)
+device: cpu
+
+Question: What is Python?
+
+Answer: Python is a way to a plan to computer to make a money of break and show breaks to read and a small general and waterials. After to suppose which as a plan trans
