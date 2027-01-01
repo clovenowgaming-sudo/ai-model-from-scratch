@@ -84,7 +84,8 @@ def ask_gguf(model_path, question, samples, temperature, max_tokens):
             "  pip install llama-cpp-python\n"
             f"(import failed: {e})"
         )
-    llm = Llama(model_path=model_path, verbose=False)
+    llm = Llama(model_path=model_path,
+                verbose=bool(os.environ.get("LLAMA_VERBOSE")))
     prompt = format_prompt(question).decode("utf-8")
     candidates = []
     for _ in range(samples):

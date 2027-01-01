@@ -63,9 +63,10 @@ def main():
     writer.add_embedding_length(n_embd)
     writer.add_feed_forward_length(4 * n_embd)
     writer.add_head_count(cfg["n_head"])
+    writer.add_head_count_kv(cfg["n_head"])
     writer.add_layer_norm_eps(1e-5)
     try:
-        writer.add_file_type(int(gguf.GGUFFileType.ALL_F32))
+        writer.add_file_type(int(gguf.LlamaFileType.ALL_F32))
     except Exception as e:
         print(f"warning: no file_type written ({e})")
 
@@ -76,6 +77,7 @@ def main():
     writer.add_token_list([b2u[b] for b in range(256)])
     writer.add_token_types([gguf.TokenType.NORMAL] * 256)
     writer.add_token_merges([])
+    writer.add_unk_token_id(0)
 
     def add(name, tensor, transpose=False):
         t = tensor.detach().to("cpu").float()
@@ -93,8 +95,10 @@ def main():
     add("position_embd.weight", sd["transformer.pos_emb.weight"])
     add("output_norm.weight", sd["transformer.ln_f.weight"])
     add("output_norm.bias", sd["transformer.ln_f.bias"])
-    # lm_head.weight is tied to token_embd in our model; llama.cpp
-    # duplicates token_embd for the output when "output" is absent.
+    # lm_head is tied to token_embd; write output.weight explicitly (same
+    # tensor, untransposed like the embedding) so loaders without tied
+    # GPT-2 support can still load the file.
+    add("output.weight", sd.get("lm_head.weight", sd["transformer.tok_emb.weight"]))
 
     for i in range(n_layer):
         p = f"transformer.h.{i}"

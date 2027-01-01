@@ -89,12 +89,14 @@ jobs:
         env:
           QUESTION: ${{ inputs.question }}
           THINKING: ${{ inputs.thinking }}
+          LLAMA_VERBOSE: "1"
         run: |
           set -o pipefail
           python runner.py --model model.gguf --thinking "$THINKING" \
             --question "$QUESTION" --out transcript_gguf.txt 2>&1 | tee runner_gguf.log
 
       - name: Test with Ollama (best effort)
+        if: always()
         continue-on-error: true
         env:
           QUESTION: ${{ inputs.question }}
