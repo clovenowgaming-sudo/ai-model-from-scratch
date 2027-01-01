@@ -1,6 +1,6 @@
 checkpoint: model-artifact/checkpoint_ft.pt (step 800, loss 1.2043730020523071)
 device: cpu
 
-Question: Apa itu kecerdasan buatan?
+Question: How do I reverse a string in Python?
 
-Answer: Kecerdasan buatan adalah bidang pembuatan sistem yang bisa memahami masukan, menalar, dan menghasilkan keluaran yang menyerupai kecerdasan manusia.
+Answer: I reverse a string can be one of used to string in process and string in the string a string. It string on the string string and the string and string string th
