@@ -2,7 +2,7 @@ name: Train AI Model
 
 # Pretraining (large run). Heavy work (installing PyTorch, downloading
 # the corpora, training) runs here on GitHub-hosted runners. Dispatch:
-#   gh workflow run train.yml -f steps=3000
+#   gh workflow run train.yml -f steps=2500
 # Then fine-tune with finetune.yml and chat with chat.yml.
 #
 # Note on dataset size: english_max_mb above the actual TinyStories
@@ -17,7 +17,7 @@ on:
       steps:
         description: "Training steps"
         required: true
-        default: "3000"
+        default: "2500"
       batch_size:
         description: "Batch size"
         required: true

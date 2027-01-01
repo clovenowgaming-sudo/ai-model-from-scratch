@@ -28,7 +28,7 @@ Urutan menjalankan:
 ```bash
 # 1) Pretrain besar (dataset Inggris full + code semua repo)
 gh workflow run train.yml \
-  -f steps=3000 -f batch_size=16 -f block_size=384 \
+  -f steps=2500 -f batch_size=16 -f block_size=384 \
   -f n_layer=6 -f n_embd=384 -f lr=0.002 \
   -f english_max_mb=2100 -f code_max_mb=3000
 #    tunggu selesai, catat run id-nya, misalnya 12345678901
