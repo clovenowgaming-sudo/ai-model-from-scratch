@@ -1,113 +1,156 @@
 device=cpu threads=4
-data/english.txt: 1924.3 MB
-data/code.txt: 781.1 MB
-train bytes: 2678284589  val bytes: 27053381
+data/english.txt: 1944.4 MB
+data/code.txt: 2081.0 MB
+train bytes: 3985158571  val bytes: 40254128
 parameters: 10.88M  config={'vocab_size': 256, 'block_size': 384, 'n_layer': 6, 'n_head': 6, 'n_embd': 384, 'dropout': 0.0}
-step      0/2500 loss 5.6539 lr 2.00e-05 elapsed 3s eta 7035s tokens/s 2182
-step     25/2500 loss 2.7974 lr 5.20e-04 elapsed 72s eta 6821s tokens/s 2229
-step     50/2500 loss 2.8319 lr 1.02e-03 elapsed 140s eta 6702s tokens/s 2245
-step     75/2500 loss 2.6773 lr 1.52e-03 elapsed 208s eta 6636s tokens/s 2244
-step    100/2500 loss 2.4336 lr 2.00e-03 elapsed 276s eta 6566s tokens/s 2245
-step    125/2500 loss 2.6465 lr 2.00e-03 elapsed 344s eta 6483s tokens/s 2250
-step    150/2500 loss 2.5992 lr 2.00e-03 elapsed 412s eta 6416s tokens/s 2249
-step    175/2500 loss 2.4485 lr 2.00e-03 elapsed 482s eta 6360s tokens/s 2245
-step    200/2500 loss 2.4112 lr 1.99e-03 elapsed 551s eta 6302s tokens/s 2241
-step    225/2500 loss 2.4167 lr 1.99e-03 elapsed 621s eta 6251s tokens/s 2235
-step    250/2500 loss 2.3877 lr 1.98e-03 elapsed 692s eta 6197s tokens/s 2230
-step    275/2500 loss 2.4095 lr 1.98e-03 elapsed 762s eta 6138s tokens/s 2226
-step    300/2500 loss 2.5939 lr 1.97e-03 elapsed 833s eta 6083s tokens/s 2221
-step    325/2500 loss 2.3851 lr 1.96e-03 elapsed 902s eta 6013s tokens/s 2221
-step    350/2500 loss 2.4004 lr 1.95e-03 elapsed 972s eta 5952s tokens/s 2218
-step    375/2500 loss 2.4515 lr 1.94e-03 elapsed 1042s eta 5884s tokens/s 2218
-step    400/2500 loss 2.5058 lr 1.93e-03 elapsed 1112s eta 5818s tokens/s 2217
-step    425/2500 loss 2.4182 lr 1.92e-03 elapsed 1181s eta 5750s tokens/s 2216
-step    450/2500 loss 2.3592 lr 1.91e-03 elapsed 1249s eta 5677s tokens/s 2218
-step    475/2500 loss 2.5764 lr 1.89e-03 elapsed 1318s eta 5603s tokens/s 2219
-step    500/2500 loss 2.2707 lr 1.88e-03 elapsed 1386s eta 5529s tokens/s 2221
-  step 500: val loss 2.3720
-step    525/2500 loss 2.2205 lr 1.86e-03 elapsed 1464s eta 5493s tokens/s 2208
-step    550/2500 loss 2.3895 lr 1.85e-03 elapsed 1534s eta 5425s tokens/s 2207
-step    575/2500 loss 2.1736 lr 1.83e-03 elapsed 1601s eta 5349s tokens/s 2210
-step    600/2500 loss 1.8884 lr 1.81e-03 elapsed 1670s eta 5276s tokens/s 2211
-step    625/2500 loss 1.9278 lr 1.80e-03 elapsed 1738s eta 5202s tokens/s 2213
-step    650/2500 loss 2.0042 lr 1.78e-03 elapsed 1806s eta 5128s tokens/s 2215
-step    675/2500 loss 1.9392 lr 1.76e-03 elapsed 1873s eta 5055s tokens/s 2217
-step    700/2500 loss 1.8161 lr 1.74e-03 elapsed 1941s eta 4982s tokens/s 2218
-step    725/2500 loss 2.1857 lr 1.72e-03 elapsed 2009s eta 4908s tokens/s 2221
-step    750/2500 loss 1.9608 lr 1.69e-03 elapsed 2076s eta 4834s tokens/s 2223
-step    775/2500 loss 1.7866 lr 1.67e-03 elapsed 2143s eta 4762s tokens/s 2224
-step    800/2500 loss 1.8550 lr 1.65e-03 elapsed 2211s eta 4690s tokens/s 2226
-step    825/2500 loss 1.7359 lr 1.62e-03 elapsed 2280s eta 4621s tokens/s 2226
-step    850/2500 loss 1.5419 lr 1.60e-03 elapsed 2349s eta 4552s tokens/s 2226
-step    875/2500 loss 1.6777 lr 1.58e-03 elapsed 2417s eta 4481s tokens/s 2226
-step    900/2500 loss 1.5360 lr 1.55e-03 elapsed 2486s eta 4411s tokens/s 2227
-step    925/2500 loss 1.6908 lr 1.52e-03 elapsed 2554s eta 4341s tokens/s 2228
-step    950/2500 loss 1.6620 lr 1.50e-03 elapsed 2623s eta 4272s tokens/s 2228
-step    975/2500 loss 1.8005 lr 1.47e-03 elapsed 2692s eta 4204s tokens/s 2227
-step   1000/2500 loss 1.5027 lr 1.44e-03 elapsed 2761s eta 4134s tokens/s 2228
-  step 1000: val loss 1.6750
-step   1025/2500 loss 1.5412 lr 1.42e-03 elapsed 2837s eta 4076s tokens/s 2222
-step   1050/2500 loss 1.5193 lr 1.39e-03 elapsed 2905s eta 4005s tokens/s 2223
-step   1075/2500 loss 1.5114 lr 1.36e-03 elapsed 2974s eta 3936s tokens/s 2223
-step   1100/2500 loss 1.3608 lr 1.33e-03 elapsed 3042s eta 3865s tokens/s 2224
-step   1125/2500 loss 1.8221 lr 1.30e-03 elapsed 3110s eta 3794s tokens/s 2225
-step   1150/2500 loss 1.3436 lr 1.28e-03 elapsed 3177s eta 3723s tokens/s 2226
-step   1175/2500 loss 1.5615 lr 1.25e-03 elapsed 3245s eta 3653s tokens/s 2227
-step   1200/2500 loss 1.6383 lr 1.22e-03 elapsed 3313s eta 3583s tokens/s 2227
-step   1225/2500 loss 1.4403 lr 1.19e-03 elapsed 3380s eta 3513s tokens/s 2228
-step   1250/2500 loss 1.4246 lr 1.16e-03 elapsed 3449s eta 3443s tokens/s 2229
-step   1275/2500 loss 1.3980 lr 1.13e-03 elapsed 3517s eta 3374s tokens/s 2229
-step   1300/2500 loss 1.3858 lr 1.10e-03 elapsed 3585s eta 3304s tokens/s 2230
-step   1325/2500 loss 1.3973 lr 1.07e-03 elapsed 3653s eta 3235s tokens/s 2230
-step   1350/2500 loss 1.4084 lr 1.04e-03 elapsed 3720s eta 3164s tokens/s 2231
-step   1375/2500 loss 1.6467 lr 1.01e-03 elapsed 3787s eta 3094s tokens/s 2232
-step   1400/2500 loss 1.1552 lr 9.83e-04 elapsed 3854s eta 3023s tokens/s 2233
-step   1425/2500 loss 1.6537 lr 9.53e-04 elapsed 3921s eta 2953s tokens/s 2235
-step   1450/2500 loss 1.3873 lr 9.24e-04 elapsed 3988s eta 2883s tokens/s 2236
-step   1475/2500 loss 1.3651 lr 8.96e-04 elapsed 4054s eta 2813s tokens/s 2237
-step   1500/2500 loss 1.4275 lr 8.67e-04 elapsed 4120s eta 2742s tokens/s 2238
-  step 1500: val loss 1.4519
-step   1525/2500 loss 1.1737 lr 8.39e-04 elapsed 4196s eta 2678s tokens/s 2235
-step   1550/2500 loss 1.3242 lr 8.11e-04 elapsed 4263s eta 2608s tokens/s 2235
-step   1575/2500 loss 1.4027 lr 7.83e-04 elapsed 4330s eta 2538s tokens/s 2236
-step   1600/2500 loss 1.3333 lr 7.56e-04 elapsed 4395s eta 2468s tokens/s 2238
-step   1625/2500 loss 1.4288 lr 7.29e-04 elapsed 4462s eta 2399s tokens/s 2239
-step   1650/2500 loss 1.2766 lr 7.02e-04 elapsed 4530s eta 2329s tokens/s 2239
-step   1675/2500 loss 1.1605 lr 6.76e-04 elapsed 4598s eta 2260s tokens/s 2240
-step   1700/2500 loss 1.2348 lr 6.50e-04 elapsed 4665s eta 2191s tokens/s 2240
-step   1725/2500 loss 1.5127 lr 6.25e-04 elapsed 4732s eta 2122s tokens/s 2241
-step   1750/2500 loss 1.1952 lr 6.00e-04 elapsed 4798s eta 2052s tokens/s 2242
-step   1775/2500 loss 1.3475 lr 5.76e-04 elapsed 4865s eta 1983s tokens/s 2243
-step   1800/2500 loss 1.1274 lr 5.52e-04 elapsed 4932s eta 1914s tokens/s 2244
-step   1825/2500 loss 1.2351 lr 5.29e-04 elapsed 5000s eta 1845s tokens/s 2244
-step   1850/2500 loss 1.2719 lr 5.07e-04 elapsed 5067s eta 1777s tokens/s 2244
-step   1875/2500 loss 1.1105 lr 4.85e-04 elapsed 5135s eta 1708s tokens/s 2244
-step   1900/2500 loss 1.1350 lr 4.64e-04 elapsed 5204s eta 1640s tokens/s 2244
-step   1925/2500 loss 1.1882 lr 4.43e-04 elapsed 5273s eta 1571s tokens/s 2244
-step   1950/2500 loss 1.0993 lr 4.23e-04 elapsed 5341s eta 1503s tokens/s 2244
-step   1975/2500 loss 1.1343 lr 4.04e-04 elapsed 5411s eta 1435s tokens/s 2244
-step   2000/2500 loss 1.4772 lr 3.86e-04 elapsed 5480s eta 1367s tokens/s 2244
-  step 2000: val loss 1.2757
-step   2025/2500 loss 1.1878 lr 3.68e-04 elapsed 5559s eta 1301s tokens/s 2239
-step   2050/2500 loss 1.1561 lr 3.52e-04 elapsed 5629s eta 1232s tokens/s 2239
-step   2075/2500 loss 1.1557 lr 3.36e-04 elapsed 5697s eta 1164s tokens/s 2239
-step   2100/2500 loss 1.2730 lr 3.21e-04 elapsed 5764s eta 1095s tokens/s 2239
-step   2125/2500 loss 1.3063 lr 3.06e-04 elapsed 5832s eta 1026s tokens/s 2240
-step   2150/2500 loss 1.2178 lr 2.93e-04 elapsed 5899s eta 957s tokens/s 2240
-step   2175/2500 loss 1.0885 lr 2.80e-04 elapsed 5964s eta 888s tokens/s 2242
-step   2200/2500 loss 1.2240 lr 2.69e-04 elapsed 6030s eta 819s tokens/s 2243
-step   2225/2500 loss 1.1034 lr 2.58e-04 elapsed 6096s eta 750s tokens/s 2244
-step   2250/2500 loss 1.2594 lr 2.48e-04 elapsed 6161s eta 682s tokens/s 2245
-step   2275/2500 loss 1.0770 lr 2.39e-04 elapsed 6227s eta 613s tokens/s 2246
-step   2300/2500 loss 1.1992 lr 2.31e-04 elapsed 6293s eta 544s tokens/s 2246
-step   2325/2500 loss 1.0537 lr 2.24e-04 elapsed 6359s eta 476s tokens/s 2247
-step   2350/2500 loss 1.0688 lr 2.17e-04 elapsed 6424s eta 407s tokens/s 2248
-step   2375/2500 loss 1.1544 lr 2.12e-04 elapsed 6489s eta 339s tokens/s 2250
-step   2400/2500 loss 0.9566 lr 2.08e-04 elapsed 6555s eta 270s tokens/s 2250
-step   2425/2500 loss 1.3299 lr 2.04e-04 elapsed 6621s eta 202s tokens/s 2251
-step   2450/2500 loss 1.0501 lr 2.02e-04 elapsed 6688s eta 134s tokens/s 2252
-step   2475/2500 loss 1.1772 lr 2.00e-04 elapsed 6754s eta 65s tokens/s 2252
-step   2499/2500 loss 1.1189 lr 2.00e-04 elapsed 6819s eta 0s tokens/s 2253
+initialised weights from init-artifact/checkpoint.pt (previous step 2500, loss 1.1188523769378662)
+step      0/3500 loss 1.2551 lr 1.00e-05 elapsed 3s eta 9852s tokens/s 2182
+step     25/3500 loss 1.2768 lr 2.60e-04 elapsed 73s eta 9800s tokens/s 2178
+step     50/3500 loss 1.2672 lr 5.10e-04 elapsed 143s eta 9692s tokens/s 2186
+step     75/3500 loss 1.1885 lr 7.60e-04 elapsed 213s eta 9587s tokens/s 2194
+step    100/3500 loss 1.3926 lr 1.00e-03 elapsed 281s eta 9446s tokens/s 2211
+step    125/3500 loss 1.3849 lr 1.00e-03 elapsed 349s eta 9344s tokens/s 2218
+step    150/3500 loss 1.3560 lr 1.00e-03 elapsed 417s eta 9260s tokens/s 2222
+step    175/3500 loss 1.3280 lr 9.99e-04 elapsed 487s eta 9198s tokens/s 2220
+step    200/3500 loss 1.1652 lr 9.98e-04 elapsed 555s eta 9109s tokens/s 2225
+step    225/3500 loss 1.2611 lr 9.97e-04 elapsed 624s eta 9041s tokens/s 2225
+step    250/3500 loss 1.2171 lr 9.96e-04 elapsed 693s eta 8964s tokens/s 2227
+step    275/3500 loss 1.2074 lr 9.94e-04 elapsed 760s eta 8883s tokens/s 2230
+step    300/3500 loss 1.3304 lr 9.92e-04 elapsed 830s eta 8822s tokens/s 2228
+step    325/3500 loss 1.3727 lr 9.90e-04 elapsed 900s eta 8761s tokens/s 2226
+step    350/3500 loss 1.0526 lr 9.88e-04 elapsed 969s eta 8696s tokens/s 2225
+step    375/3500 loss 1.2605 lr 9.86e-04 elapsed 1037s eta 8615s tokens/s 2228
+step    400/3500 loss 1.0281 lr 9.83e-04 elapsed 1105s eta 8537s tokens/s 2230
+step    425/3500 loss 1.1486 lr 9.80e-04 elapsed 1173s eta 8465s tokens/s 2231
+step    450/3500 loss 1.2292 lr 9.77e-04 elapsed 1240s eta 8386s tokens/s 2234
+step    475/3500 loss 1.1997 lr 9.73e-04 elapsed 1310s eta 8324s tokens/s 2232
+step    500/3500 loss 1.3634 lr 9.70e-04 elapsed 1382s eta 8270s tokens/s 2228
+  step 500: val loss 1.2019
+step    525/3500 loss 1.2201 lr 9.66e-04 elapsed 1461s eta 8261s tokens/s 2212
+step    550/3500 loss 1.1440 lr 9.62e-04 elapsed 1532s eta 8201s tokens/s 2209
+step    575/3500 loss 1.1231 lr 9.57e-04 elapsed 1603s eta 8138s tokens/s 2207
+step    600/3500 loss 1.2015 lr 9.53e-04 elapsed 1672s eta 8063s tokens/s 2209
+step    625/3500 loss 1.1439 lr 9.48e-04 elapsed 1740s eta 7989s tokens/s 2210
+step    650/3500 loss 1.3116 lr 9.43e-04 elapsed 1809s eta 7915s tokens/s 2211
+step    675/3500 loss 1.1316 lr 9.38e-04 elapsed 1877s eta 7842s tokens/s 2212
+step    700/3500 loss 1.1725 lr 9.33e-04 elapsed 1947s eta 7773s tokens/s 2213
+step    725/3500 loss 1.0786 lr 9.27e-04 elapsed 2016s eta 7701s tokens/s 2213
+step    750/3500 loss 1.2121 lr 9.21e-04 elapsed 2084s eta 7629s tokens/s 2214
+step    775/3500 loss 1.1679 lr 9.15e-04 elapsed 2153s eta 7556s tokens/s 2215
+step    800/3500 loss 1.2562 lr 9.09e-04 elapsed 2223s eta 7492s tokens/s 2213
+step    825/3500 loss 1.1103 lr 9.03e-04 elapsed 2295s eta 7431s tokens/s 2211
+step    850/3500 loss 1.1279 lr 8.96e-04 elapsed 2366s eta 7366s tokens/s 2210
+step    875/3500 loss 1.2592 lr 8.89e-04 elapsed 2437s eta 7301s tokens/s 2208
+step    900/3500 loss 1.1176 lr 8.83e-04 elapsed 2509s eta 7237s tokens/s 2207
+step    925/3500 loss 1.2519 lr 8.75e-04 elapsed 2580s eta 7171s tokens/s 2205
+step    950/3500 loss 1.0463 lr 8.68e-04 elapsed 2650s eta 7104s tokens/s 2205
+step    975/3500 loss 1.1215 lr 8.61e-04 elapsed 2721s eta 7037s tokens/s 2204
+step   1000/3500 loss 1.1354 lr 8.53e-04 elapsed 2793s eta 6972s tokens/s 2202
+  step 1000: val loss 1.1078
+step   1025/3500 loss 1.0179 lr 8.45e-04 elapsed 2873s eta 6927s tokens/s 2194
+step   1050/3500 loss 1.1842 lr 8.37e-04 elapsed 2942s eta 6856s tokens/s 2195
+step   1075/3500 loss 1.0422 lr 8.29e-04 elapsed 3013s eta 6787s tokens/s 2194
+step   1100/3500 loss 1.0032 lr 8.21e-04 elapsed 3084s eta 6720s tokens/s 2194
+step   1125/3500 loss 1.1160 lr 8.13e-04 elapsed 3154s eta 6650s tokens/s 2193
+step   1150/3500 loss 1.0892 lr 8.04e-04 elapsed 3226s eta 6583s tokens/s 2192
+step   1175/3500 loss 1.0376 lr 7.96e-04 elapsed 3297s eta 6515s tokens/s 2192
+step   1200/3500 loss 1.0452 lr 7.87e-04 elapsed 3368s eta 6446s tokens/s 2191
+step   1225/3500 loss 1.0843 lr 7.78e-04 elapsed 3438s eta 6378s tokens/s 2191
+step   1250/3500 loss 1.1053 lr 7.69e-04 elapsed 3511s eta 6311s tokens/s 2189
+step   1275/3500 loss 1.0245 lr 7.60e-04 elapsed 3582s eta 6243s tokens/s 2189
+step   1300/3500 loss 1.1814 lr 7.51e-04 elapsed 3653s eta 6174s tokens/s 2188
+step   1325/3500 loss 1.0732 lr 7.41e-04 elapsed 3723s eta 6104s tokens/s 2188
+step   1350/3500 loss 1.0041 lr 7.32e-04 elapsed 3794s eta 6036s tokens/s 2188
+step   1375/3500 loss 1.1735 lr 7.22e-04 elapsed 3867s eta 5969s tokens/s 2186
+step   1400/3500 loss 1.0053 lr 7.13e-04 elapsed 3939s eta 5902s tokens/s 2185
+step   1425/3500 loss 1.1240 lr 7.03e-04 elapsed 4008s eta 5830s tokens/s 2186
+step   1450/3500 loss 1.0086 lr 6.93e-04 elapsed 4077s eta 5757s tokens/s 2187
+step   1475/3500 loss 1.1070 lr 6.83e-04 elapsed 4146s eta 5685s tokens/s 2187
+step   1500/3500 loss 1.1432 lr 6.73e-04 elapsed 4214s eta 5612s tokens/s 2189
+  step 1500: val loss 1.0412
+step   1525/3500 loss 1.1192 lr 6.63e-04 elapsed 4288s eta 5547s tokens/s 2187
+step   1550/3500 loss 1.0421 lr 6.53e-04 elapsed 4357s eta 5475s tokens/s 2187
+step   1575/3500 loss 1.1323 lr 6.43e-04 elapsed 4429s eta 5406s tokens/s 2186
+step   1600/3500 loss 1.0564 lr 6.33e-04 elapsed 4499s eta 5336s tokens/s 2186
+step   1625/3500 loss 1.1896 lr 6.22e-04 elapsed 4569s eta 5266s tokens/s 2187
+step   1650/3500 loss 1.0450 lr 6.12e-04 elapsed 4636s eta 5192s tokens/s 2188
+step   1675/3500 loss 1.1519 lr 6.02e-04 elapsed 4703s eta 5118s tokens/s 2190
+step   1700/3500 loss 1.0341 lr 5.92e-04 elapsed 4770s eta 5045s tokens/s 2191
+step   1725/3500 loss 0.9781 lr 5.81e-04 elapsed 4838s eta 4973s tokens/s 2192
+step   1750/3500 loss 0.9807 lr 5.71e-04 elapsed 4907s eta 4901s tokens/s 2193
+step   1775/3500 loss 1.0165 lr 5.60e-04 elapsed 4973s eta 4827s tokens/s 2194
+step   1800/3500 loss 1.0843 lr 5.50e-04 elapsed 5039s eta 4754s tokens/s 2196
+step   1825/3500 loss 0.9305 lr 5.40e-04 elapsed 5108s eta 4683s tokens/s 2196
+step   1850/3500 loss 1.1264 lr 5.29e-04 elapsed 5177s eta 4612s tokens/s 2197
+step   1875/3500 loss 1.0040 lr 5.19e-04 elapsed 5246s eta 4542s tokens/s 2197
+step   1900/3500 loss 0.9293 lr 5.08e-04 elapsed 5315s eta 4471s tokens/s 2197
+step   1925/3500 loss 1.0372 lr 4.98e-04 elapsed 5386s eta 4401s tokens/s 2197
+step   1950/3500 loss 0.9332 lr 4.88e-04 elapsed 5456s eta 4332s tokens/s 2197
+step   1975/3500 loss 0.9459 lr 4.78e-04 elapsed 5524s eta 4260s tokens/s 2198
+step   2000/3500 loss 0.9732 lr 4.67e-04 elapsed 5593s eta 4190s tokens/s 2198
+  step 2000: val loss 0.9822
+step   2025/3500 loss 1.0550 lr 4.57e-04 elapsed 5670s eta 4125s tokens/s 2195
+step   2050/3500 loss 0.8946 lr 4.47e-04 elapsed 5737s eta 4053s tokens/s 2196
+step   2075/3500 loss 1.0116 lr 4.37e-04 elapsed 5806s eta 3982s tokens/s 2197
+step   2100/3500 loss 1.0389 lr 4.27e-04 elapsed 5873s eta 3911s tokens/s 2198
+step   2125/3500 loss 1.0193 lr 4.17e-04 elapsed 5940s eta 3839s tokens/s 2199
+step   2150/3500 loss 0.9062 lr 4.07e-04 elapsed 6008s eta 3768s tokens/s 2200
+step   2175/3500 loss 1.1278 lr 3.97e-04 elapsed 6077s eta 3698s tokens/s 2200
+step   2200/3500 loss 0.9611 lr 3.87e-04 elapsed 6147s eta 3628s tokens/s 2200
+step   2225/3500 loss 1.0200 lr 3.78e-04 elapsed 6216s eta 3558s tokens/s 2200
+step   2250/3500 loss 0.9213 lr 3.68e-04 elapsed 6286s eta 3488s tokens/s 2200
+step   2275/3500 loss 1.0269 lr 3.59e-04 elapsed 6358s eta 3419s tokens/s 2200
+step   2300/3500 loss 1.0108 lr 3.49e-04 elapsed 6428s eta 3350s tokens/s 2199
+step   2325/3500 loss 1.0356 lr 3.40e-04 elapsed 6501s eta 3281s tokens/s 2198
+step   2350/3500 loss 0.9424 lr 3.31e-04 elapsed 6573s eta 3212s tokens/s 2197
+step   2375/3500 loss 1.0697 lr 3.22e-04 elapsed 6645s eta 3144s tokens/s 2197
+step   2400/3500 loss 1.0580 lr 3.13e-04 elapsed 6716s eta 3074s tokens/s 2197
+step   2425/3500 loss 1.0248 lr 3.04e-04 elapsed 6784s eta 3003s tokens/s 2197
+step   2450/3500 loss 0.9483 lr 2.96e-04 elapsed 6851s eta 2932s tokens/s 2198
+step   2475/3500 loss 1.0548 lr 2.87e-04 elapsed 6920s eta 2862s tokens/s 2198
+step   2500/3500 loss 0.9143 lr 2.79e-04 elapsed 6989s eta 2792s tokens/s 2199
+  step 2500: val loss 0.9437
+step   2525/3500 loss 0.9808 lr 2.71e-04 elapsed 7067s eta 2725s tokens/s 2196
+step   2550/3500 loss 0.9204 lr 2.63e-04 elapsed 7136s eta 2655s tokens/s 2197
+step   2575/3500 loss 0.8852 lr 2.55e-04 elapsed 7206s eta 2585s tokens/s 2196
+step   2600/3500 loss 0.9661 lr 2.47e-04 elapsed 7276s eta 2515s tokens/s 2196
+step   2625/3500 loss 1.0467 lr 2.39e-04 elapsed 7344s eta 2444s tokens/s 2197
+step   2650/3500 loss 0.9894 lr 2.32e-04 elapsed 7411s eta 2374s tokens/s 2198
+step   2675/3500 loss 0.8736 lr 2.25e-04 elapsed 7479s eta 2303s tokens/s 2198
+step   2700/3500 loss 1.0776 lr 2.17e-04 elapsed 7546s eta 2232s tokens/s 2199
+step   2725/3500 loss 0.9621 lr 2.11e-04 elapsed 7615s eta 2162s tokens/s 2199
+step   2750/3500 loss 0.9547 lr 2.04e-04 elapsed 7685s eta 2092s tokens/s 2199
+step   2775/3500 loss 0.9193 lr 1.97e-04 elapsed 7755s eta 2022s tokens/s 2199
+step   2800/3500 loss 0.8598 lr 1.91e-04 elapsed 7825s eta 1953s tokens/s 2199
+step   2825/3500 loss 0.9910 lr 1.85e-04 elapsed 7895s eta 1883s tokens/s 2199
+step   2850/3500 loss 1.0070 lr 1.79e-04 elapsed 7965s eta 1813s tokens/s 2199
+step   2875/3500 loss 0.9500 lr 1.73e-04 elapsed 8036s eta 1744s tokens/s 2199
+step   2900/3500 loss 0.8024 lr 1.67e-04 elapsed 8107s eta 1674s tokens/s 2199
+step   2925/3500 loss 0.9862 lr 1.62e-04 elapsed 8178s eta 1604s tokens/s 2198
+step   2950/3500 loss 0.8730 lr 1.57e-04 elapsed 8248s eta 1534s tokens/s 2198
+step   2975/3500 loss 0.7868 lr 1.52e-04 elapsed 8318s eta 1465s tokens/s 2198
+step   3000/3500 loss 0.9007 lr 1.47e-04 elapsed 8384s eta 1394s tokens/s 2199
+  step 3000: val loss 0.9168
+step   3025/3500 loss 1.0066 lr 1.43e-04 elapsed 8458s eta 1325s tokens/s 2198
+step   3050/3500 loss 1.0047 lr 1.38e-04 elapsed 8525s eta 1255s tokens/s 2199
+step   3075/3500 loss 0.8423 lr 1.34e-04 elapsed 8591s eta 1184s tokens/s 2200
+step   3100/3500 loss 0.9104 lr 1.30e-04 elapsed 8657s eta 1114s tokens/s 2201
+step   3125/3500 loss 0.9008 lr 1.27e-04 elapsed 8723s eta 1044s tokens/s 2202
+step   3150/3500 loss 0.8753 lr 1.23e-04 elapsed 8791s eta 974s tokens/s 2202
+step   3175/3500 loss 0.8559 lr 1.20e-04 elapsed 8858s eta 904s tokens/s 2203
+step   3200/3500 loss 1.0429 lr 1.17e-04 elapsed 8925s eta 834s tokens/s 2204
+step   3225/3500 loss 0.9873 lr 1.14e-04 elapsed 8991s eta 764s tokens/s 2205
+step   3250/3500 loss 1.0545 lr 1.12e-04 elapsed 9058s eta 694s tokens/s 2205
+step   3275/3500 loss 0.9342 lr 1.10e-04 elapsed 9123s eta 624s tokens/s 2206
+step   3300/3500 loss 0.8444 lr 1.08e-04 elapsed 9189s eta 554s tokens/s 2207
+step   3325/3500 loss 0.9229 lr 1.06e-04 elapsed 9254s eta 484s tokens/s 2208
+step   3350/3500 loss 1.0112 lr 1.04e-04 elapsed 9320s eta 414s tokens/s 2209
+step   3375/3500 loss 0.8821 lr 1.03e-04 elapsed 9388s eta 345s tokens/s 2209
+step   3400/3500 loss 0.9328 lr 1.02e-04 elapsed 9454s eta 275s tokens/s 2210
+step   3425/3500 loss 0.9100 lr 1.01e-04 elapsed 9521s eta 206s tokens/s 2211
+step   3450/3500 loss 1.0267 lr 1.00e-04 elapsed 9587s eta 136s tokens/s 2212
+step   3475/3500 loss 0.8539 lr 1.00e-04 elapsed 9655s eta 67s tokens/s 2212
+step   3499/3500 loss 0.9006 lr 1.00e-04 elapsed 9718s eta 0s tokens/s 2213
 saved checkpoint -> results/checkpoint.pt
 generated sample for english
 generated sample for python
@@ -123,23 +166,23 @@ generated sample for javascript
     "dropout": 0.0
   },
   "parameters": 10884096,
-  "steps": 2500,
-  "tokens_seen": 15360000,
-  "lr_peak": 0.002,
-  "first_loss": 5.6539387702941895,
-  "final_train_loss": 1.1188523769378662,
-  "final_val_loss": 1.2076003313064576,
-  "best_val_loss": 1.2076003313064576,
-  "best_val_perplexity_bytes": 3.3454470480649374,
+  "steps": 3500,
+  "tokens_seen": 21504000,
+  "lr_peak": 0.001,
+  "first_loss": 1.2551015615463257,
+  "final_train_loss": 0.9005537033081055,
+  "final_val_loss": 0.9011899411678315,
+  "best_val_loss": 0.9011899411678315,
+  "best_val_perplexity_bytes": 2.4625316361961382,
   "corpus_bytes": {
-    "data/english.txt": 1924281556,
-    "data/code.txt": 781056414
+    "data/english.txt": 1944389035,
+    "data/code.txt": 2081023664
   },
-  "train_bytes": 2678284589,
-  "val_bytes": 27053381,
-  "elapsed_seconds": 6827.4,
-  "seconds_per_step": 2.731,
-  "tokens_per_second": 2249.8,
+  "train_bytes": 3985158571,
+  "val_bytes": 40254128,
+  "elapsed_seconds": 9725.9,
+  "seconds_per_step": 2.779,
+  "tokens_per_second": 2211.0,
   "device": "cpu",
-  "init_from": null
+  "init_from": "init-artifact/checkpoint.pt"
 }
