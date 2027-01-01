@@ -1,0 +1,48 @@
+loaded pretrain-artifact/checkpoint.pt (step 2500, loss 1.1188523769378662) params=10.88M block=384
+alpaca: loaded 51974 records from data/alpaca.json
+curated: loaded 45 records from qa_data.jsonl
+usable examples: 52848 of 53324
+step     0/400 loss 1.7414 elapsed 4s
+step    25/400 loss 1.5662 elapsed 97s
+step    50/400 loss 1.5654 elapsed 189s
+step    75/400 loss 1.4764 elapsed 281s
+step   100/400 loss 1.3605 elapsed 374s
+step   125/400 loss 1.3658 elapsed 465s
+step   150/400 loss 1.4160 elapsed 557s
+step   175/400 loss 1.3563 elapsed 649s
+step   200/400 loss 1.3196 elapsed 741s
+step   225/400 loss 1.2442 elapsed 833s
+step   250/400 loss 1.2652 elapsed 926s
+step   275/400 loss 1.3170 elapsed 1019s
+step   300/400 loss 1.1934 elapsed 1112s
+step   325/400 loss 1.2160 elapsed 1204s
+step   350/400 loss 1.1399 elapsed 1296s
+step   375/400 loss 1.0877 elapsed 1388s
+step   399/400 loss 1.2838 elapsed 1476s
+saved fine-tuned checkpoint -> results_finetune/checkpoint_ft.pt
+alpaca (recount): loaded 51974 records from data/alpaca.json
+{
+  "source_checkpoint": "pretrain-artifact/checkpoint.pt",
+  "source_step": 2500,
+  "source_loss": 1.1188523769378662,
+  "config": {
+    "vocab_size": 256,
+    "block_size": 384,
+    "n_layer": 6,
+    "n_head": 6,
+    "n_embd": 384,
+    "dropout": 0.0
+  },
+  "parameters": 10884096,
+  "alpaca_records": 51974,
+  "curated_records": 45,
+  "curated_repeat": 30,
+  "usable_examples": 52848,
+  "steps": 400,
+  "batch_size": 16,
+  "lr_peak": 0.0005,
+  "first_loss": 1.7413917779922485,
+  "final_loss": 1.283815622329712,
+  "elapsed_seconds": 1512.7,
+  "device": "cpu"
+}
