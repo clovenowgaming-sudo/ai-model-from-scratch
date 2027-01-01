@@ -6,7 +6,8 @@ plus the TinyStories validation split and Shakespeare's complete works
 from Project Gutenberg appended to the same file.
 
 Code: source tarballs of major open-source projects (CPython, Go, Node,
-Ruby, Rust, Linux kernel, VS Code). Files with source-code extensions are extracted and
+Ruby, Rust, Linux kernel, VS Code, Django, Kubernetes).
+Files with source-code extensions are extracted and
 concatenated into one text file, capped per repository so every language
 is represented. Increase the *_max_mb values for a much larger dataset;
 the limits exist so a single GitHub Actions run stays inside its disk
@@ -46,6 +47,8 @@ CODE_REPOS = [
     ("rust-lang", "rust", "main"),
     ("torvalds", "linux", "master"),
     ("microsoft", "vscode", "main"),
+    ("django", "django", "main"),
+    ("kubernetes", "kubernetes", "master"),
 ]
 
 CODE_EXTENSIONS = {

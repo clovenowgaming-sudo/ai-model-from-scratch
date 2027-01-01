@@ -22,6 +22,7 @@ Tiga workflow manual (`workflow_dispatch`) di `.github/workflows/`:
 | `train.yml` | Pretraining dari nol di corpus Inggris + code | artifact `trained-model` (`checkpoint.pt`, `metrics.json`, `samples.txt`, `training.log`) + metrics/sample ter-commit ke `results/` |
 | `finetune.yml` | SFT: fine-tune checkpoint hasil pretrain menjadi model chat (loss hanya di token jawaban) | artifact `finetuned-model` + `results_finetune/` |
 | `chat.yml` | Tanya-jawab: download checkpoint dari run tertentu, generate jawaban | `results/chat_transcript.txt` + artifact `chat-output` |
+| `export-gguf.yml` | Export checkpoint ke **GGUF** (arsitektur `gpt2` llama.cpp), uji dengan runner sendiri + llama.cpp + Ollama (best-effort) | artifact `gguf-model` (`model.gguf` + transkrip) |
 
 Urutan menjalankan:
 
@@ -59,7 +60,7 @@ Bisa juga lewat tab Actions → pilih workflow → *Run workflow*.
   Project Gutenberg yang digabungkan ke file yang sama.
 - **Code multi-bahasa:** tarball source repo publik CPython (Python/C),
   Go (Go), Node (JavaScript/C++), Ruby (Ruby/C), Rust (Rust), Linux kernel
-  (C), dan VS Code (TypeScript/C++).
+  (C), VS Code (TypeScript/C++), Django (Python), dan Kubernetes (Go).
   File berekstensi source-code digabungkan per repo dengan cap kumulatif
   per-repo, supaya semua bahasa terwakili. Corpus dibaca training
   sebagai memmap dari disk, jadi file multi-GB tidak perlu muat di RAM.
@@ -84,6 +85,49 @@ python chat.py --checkpoint checkpoint_ft.pt --question "Apa itu Python?"
 
 Format prompt chat (`<|user|> ... <|assistant|> ...`) didefinisikan di
 `chat.py` dan dipakai persis oleh `finetune.py` saat training.
+
+## GGUF, Ollama, dan thinking mode
+
+Checkpoint torch bisa diexport ke GGUF (arsitektur `gpt2` yang didukung
+llama.cpp/Ollama, lihat `export_gguf.py`):
+
+```bash
+gh workflow run export-gguf.yml \
+  -f source_run_id=<run id fine-tune> -f artifact_name=finetuned-model \
+  -f thinking=high -f question="What is Python?"
+# artifact gguf-model berisi model.gguf + transkrip pengujian
+```
+
+Lokal: `pip install torch numpy gguf && python export_gguf.py --checkpoint checkpoint_ft.pt --out model.gguf` (format F32, belum dikuantisasi).
+
+Di Ollama:
+
+```dockerfile
+FROM ./model.gguf
+TEMPLATE """{{ .Prompt }}"""
+PARAMETER stop "<|endoftext|>"
+```
+
+lalu `ollama create ai-model -f Modelfile && ollama run ai-model "What is Python?"`.
+
+Program runner sendiri (`runner.py`) menjalankan **checkpoint .bin/.pt
+maupun .gguf** (GGUF butuh `pip install llama-cpp-python`) dengan mode
+thinking berbasis inference-compute — model ini tidak punya format
+chain-of-thought terlatih, jadi mode lebih tinggi mengambil lebih banyak
+sampel jawaban lalu memilih yang terbaik (skor log-probability untuk
+checkpoint torch, voting mayoritas untuk GGUF):
+
+| Mode | Sampel | Temperature | Token maks |
+|---|---|---|---|
+| `low` | 1 | 0,5 | 120 |
+| `med` | 3 | 0,7 | 160 |
+| `high` | 7 | 0,8 | 200 |
+| `max` | 15 | 0,9 | 256 |
+
+```bash
+python runner.py --model checkpoint_ft.pt --thinking high --question "Apa itu Git?"
+python runner.py --model model.gguf --thinking max --question "What is Python?"
+```
 
 ## Skala & kemampuan — jujur soal batasnya
 

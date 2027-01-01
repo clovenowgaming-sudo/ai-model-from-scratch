@@ -1,0 +1,126 @@
+name: Export GGUF + Test (llama.cpp / Ollama)
+
+# Converts a checkpoint artifact (trained-model or finetuned-model)
+# to GGUF (gpt2 architecture for llama.cpp/Ollama), then tests it
+# three ways: our runner on the .pt checkpoint with thinking mode,
+# our runner on the .gguf, and Ollama itself (best-effort step).
+#   gh workflow run export-gguf.yml -f source_run_id=<run id> \
+#     -f artifact_name=finetuned-model -f thinking=high
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Run ID that produced the checkpoint artifact"
+        required: true
+        type: string
+      artifact_name:
+        description: "Artifact containing the checkpoint"
+        required: true
+        default: "finetuned-model"
+        type: choice
+        options:
+          - finetuned-model
+          - trained-model
+      question:
+        description: "Test question for the runner + Ollama"
+        required: true
+        default: "What is Python?"
+        type: string
+      thinking:
+        description: "Thinking mode for the GGUF runner test"
+        required: true
+        default: "med"
+        type: choice
+        options:
+          - low
+          - med
+          - high
+          - max
+
+permissions:
+  contents: read
+
+jobs:
+  export-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install torch (CPU), gguf, llama-cpp-python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy gguf llama-cpp-python
+
+      - name: Download checkpoint artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: source-artifact
+
+      - name: Export GGUF (gpt2 architecture)
+        run: |
+          set -o pipefail
+          CKPT=$(find source-artifact -name '*.pt' | head -1)
+          echo "checkpoint: $CKPT"
+          test -n "$CKPT"
+          echo "CKPT=$CKPT" >> "$GITHUB_ENV"
+          python export_gguf.py --checkpoint "$CKPT" --out model.gguf 2>&1 | tee export.log
+          ls -lh model.gguf
+
+      - name: Test runner.py thinking modes on the .pt checkpoint
+        env:
+          QUESTION: ${{ inputs.question }}
+        run: |
+          set -o pipefail
+          python runner.py --model "$CKPT" --thinking high \
+            --question "$QUESTION" --out transcript_bin.txt 2>&1 | tee runner_bin.log
+
+      - name: Test runner.py on the GGUF (llama.cpp)
+        env:
+          QUESTION: ${{ inputs.question }}
+          THINKING: ${{ inputs.thinking }}
+        run: |
+          set -o pipefail
+          python runner.py --model model.gguf --thinking "$THINKING" \
+            --question "$QUESTION" --out transcript_gguf.txt 2>&1 | tee runner_gguf.log
+
+      - name: Test with Ollama (best effort)
+        continue-on-error: true
+        env:
+          QUESTION: ${{ inputs.question }}
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > ollama_serve.log 2>&1 &
+          sleep 5
+          cat > Modelfile <<'EOF'
+          FROM ./model.gguf
+          TEMPLATE """{{ .Prompt }}"""
+          PARAMETER stop "<|endoftext|>"
+          EOF
+          ollama create ai-model-test -f Modelfile 2>&1 | tee ollama_create.log
+          timeout 180 ollama run ai-model-test "$QUESTION" 2>&1 | tee ollama_output.txt
+
+      - name: Upload GGUF + transcripts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gguf-model
+          path: |
+            model.gguf
+            transcript_bin.txt
+            transcript_gguf.txt
+            ollama_output.txt
+            export.log
+            runner_bin.log
+            runner_gguf.log
+          if-no-files-found: warn

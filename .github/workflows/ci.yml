@@ -21,10 +21,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install numpy
+          python -m pip install numpy gguf
 
       - name: Compile check
-        run: python -m py_compile model.py train.py download_data.py finetune.py chat.py
+        run: python -m py_compile model.py train.py download_data.py finetune.py chat.py export_gguf.py runner.py
 
       - name: Tiny end-to-end smoke test (train -> fine-tune -> chat)
         run: |
@@ -54,4 +54,20 @@ jobs:
             --question "What is Python?" --max-tokens 16 \
             --out results_test/chat_transcript.txt
           test -f results_test/chat_transcript.txt
+          python runner.py --model results_test/checkpoint_ft.pt \
+            --thinking low --question "What is Python?" --max-tokens 16 \
+            --out results_test/runner_transcript.txt
+          python export_gguf.py --checkpoint results_test/checkpoint_ft.pt \
+            --out results_test/model.gguf --name ci-smoke-model
+          python - <<'PY'
+          import gguf
+          reader = gguf.GGUFReader("results_test/model.gguf")
+          names = [t.name for t in reader.tensors]
+          assert "token_embd.weight" in names, names
+          assert "blk.0.attn_qkv.weight" in names, names
+          assert "blk.0.attn_qkv.bias" in names, names
+          assert "blk.0.ffn_down.weight" in names, names
+          print(f"GGUF OK: {len(names)} tensors")
+          PY
+          test -f results_test/model.gguf
           echo "SMOKE TEST OK"
