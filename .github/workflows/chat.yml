@@ -112,4 +112,5 @@ jobs:
             exit 0
           fi
           git commit -m "chat run: question + answer [skip ci]"
+          git pull --rebase origin "${{ github.ref_name }}"
           git push

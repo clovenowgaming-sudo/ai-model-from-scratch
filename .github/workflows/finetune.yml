@@ -112,4 +112,5 @@ jobs:
             exit 0
           fi
           git commit -m "fine-tune run: metrics + chat samples [skip ci]"
+          git pull --rebase origin "${{ github.ref_name }}"
           git push

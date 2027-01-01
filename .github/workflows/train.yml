@@ -130,4 +130,5 @@ jobs:
             exit 0
           fi
           git commit -m "training run (large): metrics + samples [skip ci]"
+          git pull --rebase origin "${{ github.ref_name }}"
           git push
