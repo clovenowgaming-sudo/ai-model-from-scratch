@@ -1,6 +1,6 @@
-checkpoint: model-artifact/checkpoint_ft.pt (step 800, loss 1.2043730020523071)
+checkpoint: model-artifact/checkpoint_ft.pt (step 2000, loss 0.7394679188728333)
 device: cpu
 
-Question: How do I reverse a string in Python?
+Question: What is Python?
 
-Answer: I reverse a string can be one of used to string in process and string in the string a string. It string on the string string and the string and string string th
+Answer: Python is a high-level programming language known for readable code. It is widely used for web development, data science, automation, and artificial intelligenc
