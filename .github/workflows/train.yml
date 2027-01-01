@@ -1,0 +1,126 @@
+name: Train AI Model
+
+# Heavy work (installing PyTorch, downloading the corpora, training)
+# runs here on GitHub-hosted runners. Dispatch manually from the
+# Actions tab or with:
+#   gh workflow run train.yml -f steps=1800
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "Training steps"
+        required: true
+        default: "1800"
+      batch_size:
+        description: "Batch size"
+        required: true
+        default: "16"
+      block_size:
+        description: "Context length (tokens/bytes)"
+        required: true
+        default: "192"
+      n_layer:
+        description: "Transformer layers"
+        required: true
+        default: "4"
+      n_embd:
+        description: "Model width (n_head = n_embd / 64)"
+        required: true
+        default: "256"
+      lr:
+        description: "Peak learning rate"
+        required: true
+        default: "0.002"
+      english_max_mb:
+        description: "English corpus download cap (MB)"
+        required: true
+        default: "48"
+      code_max_mb:
+        description: "Code corpus download cap, total across repos (MB)"
+        required: true
+        default: "48"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: train-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install PyTorch (CPU) + NumPy
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy
+
+      - name: Download datasets (English + multi-language code)
+        env:
+          ENGLISH_MAX_MB: ${{ inputs.english_max_mb }}
+          CODE_MAX_MB: ${{ inputs.code_max_mb }}
+        run: |
+          python download_data.py \
+            --english-max-mb "$ENGLISH_MAX_MB" \
+            --code-max-mb "$CODE_MAX_MB"
+          du -h data/*.txt
+
+      - name: Train model from scratch
+        env:
+          STEPS: ${{ inputs.steps }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
+          BLOCK_SIZE: ${{ inputs.block_size }}
+          N_LAYER: ${{ inputs.n_layer }}
+          N_EMBD: ${{ inputs.n_embd }}
+          LR: ${{ inputs.lr }}
+        run: |
+          set -o pipefail
+          mkdir -p results
+          N_HEAD=$(( N_EMBD / 64 ))
+          python train.py \
+            --steps "$STEPS" \
+            --batch-size "$BATCH_SIZE" \
+            --block-size "$BLOCK_SIZE" \
+            --n-layer "$N_LAYER" \
+            --n-head "$N_HEAD" \
+            --n-embd "$N_EMBD" \
+            --lr "$LR" \
+            --out results/checkpoint.pt \
+            --metrics-out results/metrics.json \
+            --samples-out results/samples.txt 2>&1 | tee results/training.log
+
+      - name: Upload trained model artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trained-model
+          path: results/
+          if-no-files-found: warn
+
+      - name: Commit metrics + samples back to repo
+        if: always()
+        run: |
+          if [ ! -f results/metrics.json ]; then
+            echo "no metrics.json - nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results/metrics.json results/samples.txt results/training.log
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+            exit 0
+          fi
+          git commit -m "training run: metrics + samples [skip ci]"
+          git push
