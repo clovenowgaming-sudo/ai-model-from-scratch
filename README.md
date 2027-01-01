@@ -104,8 +104,13 @@ Di Ollama:
 
 ```dockerfile
 FROM ./model.gguf
-TEMPLATE """{{ .Prompt }}"""
+TEMPLATE """<|user|>
+{{ .Prompt }}
+<|assistant|>
+"""
 PARAMETER stop "<|endoftext|>"
+PARAMETER temperature 0.5
+PARAMETER repeat_penalty 1.1
 ```
 
 lalu `ollama create ai-model -f Modelfile && ollama run ai-model "What is Python?"`.
