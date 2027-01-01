@@ -1,24 +1,40 @@
 loaded pretrain-artifact/checkpoint.pt (step 2500, loss 1.1188523769378662) params=10.88M block=384
 alpaca: loaded 51974 records from data/alpaca.json
 curated: loaded 45 records from qa_data.jsonl
-usable examples: 52848 of 53324
-step     0/400 loss 1.7414 elapsed 4s
-step    25/400 loss 1.5662 elapsed 97s
-step    50/400 loss 1.5654 elapsed 189s
-step    75/400 loss 1.4764 elapsed 281s
-step   100/400 loss 1.3605 elapsed 374s
-step   125/400 loss 1.3658 elapsed 465s
-step   150/400 loss 1.4160 elapsed 557s
-step   175/400 loss 1.3563 elapsed 649s
-step   200/400 loss 1.3196 elapsed 741s
-step   225/400 loss 1.2442 elapsed 833s
-step   250/400 loss 1.2652 elapsed 926s
-step   275/400 loss 1.3170 elapsed 1019s
-step   300/400 loss 1.1934 elapsed 1112s
-step   325/400 loss 1.2160 elapsed 1204s
-step   350/400 loss 1.1399 elapsed 1296s
-step   375/400 loss 1.0877 elapsed 1388s
-step   399/400 loss 1.2838 elapsed 1476s
+usable examples: 64998 of 65474
+step     0/800 loss 2.2263 elapsed 2s
+step    25/800 loss 1.5566 elapsed 40s
+step    50/800 loss 1.4997 elapsed 78s
+step    75/800 loss 1.4648 elapsed 116s
+step   100/800 loss 1.3184 elapsed 154s
+step   125/800 loss 1.2274 elapsed 191s
+step   150/800 loss 1.1930 elapsed 229s
+step   175/800 loss 1.3196 elapsed 267s
+step   200/800 loss 1.2378 elapsed 304s
+step   225/800 loss 1.1557 elapsed 342s
+step   250/800 loss 1.3441 elapsed 379s
+step   275/800 loss 0.9611 elapsed 416s
+step   300/800 loss 1.0925 elapsed 454s
+step   325/800 loss 1.2767 elapsed 491s
+step   350/800 loss 1.0852 elapsed 528s
+step   375/800 loss 1.2047 elapsed 565s
+step   400/800 loss 1.2190 elapsed 603s
+step   425/800 loss 1.1193 elapsed 640s
+step   450/800 loss 0.7252 elapsed 677s
+step   475/800 loss 1.1554 elapsed 714s
+step   500/800 loss 1.0136 elapsed 752s
+step   525/800 loss 1.1250 elapsed 790s
+step   550/800 loss 0.9610 elapsed 827s
+step   575/800 loss 0.9195 elapsed 865s
+step   600/800 loss 1.1201 elapsed 902s
+step   625/800 loss 0.8180 elapsed 940s
+step   650/800 loss 1.1740 elapsed 977s
+step   675/800 loss 0.9422 elapsed 1014s
+step   700/800 loss 0.7720 elapsed 1052s
+step   725/800 loss 1.1167 elapsed 1090s
+step   750/800 loss 0.9665 elapsed 1128s
+step   775/800 loss 1.0482 elapsed 1167s
+step   799/800 loss 1.2044 elapsed 1204s
 saved fine-tuned checkpoint -> results_finetune/checkpoint_ft.pt
 alpaca (recount): loaded 51974 records from data/alpaca.json
 {
@@ -36,13 +52,13 @@ alpaca (recount): loaded 51974 records from data/alpaca.json
   "parameters": 10884096,
   "alpaca_records": 51974,
   "curated_records": 45,
-  "curated_repeat": 30,
-  "usable_examples": 52848,
-  "steps": 400,
+  "curated_repeat": 300,
+  "usable_examples": 64998,
+  "steps": 800,
   "batch_size": 16,
-  "lr_peak": 0.0005,
-  "first_loss": 1.7413917779922485,
-  "final_loss": 1.283815622329712,
-  "elapsed_seconds": 1512.7,
+  "lr_peak": 0.0008,
+  "first_loss": 2.2263405323028564,
+  "final_loss": 1.2043730020523071,
+  "elapsed_seconds": 1218.7,
   "device": "cpu"
 }

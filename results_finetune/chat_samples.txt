@@ -1,18 +1,26 @@
 
 Question: What is Python?
-Answer: The vast vector stand is who is developed developed by a vector stand and transformant, and platformant and provided to stand play provide leadable generate by to stay to have a pa
+Answer: Python is a high-level programming language known for readable code. It is widely used for web development, data science, automation, and artificial intelligence.
 
 Question: Apa itu kecerdasan buatan?
-Answer: The vast vast design addition and reside.
+Answer: Kecerdasan buatan adalah bidang pembuatan sistem yang bisa memahami masukan, menalar, dan menghasilkan keluaran yang menyerupai kecerdasan menyerupai kecerdasan menyerupai kecerdas
 
 Question: How do you commit code with Git?
-Answer: The Environment is goverly has mean oman oddecling a long definish as a high host to definish as a rish and approachine sky. One environmented away goals. Addition is story, with a
+Answer: Stage the changed files between girl is the change with girl in many passion of strategoritize the change with a commit skill passion of streamle. It can keep the change withway wi
 
 Question: Buat fungsi Python untuk menghitung faktorial.
-Answer: The vast vast vast vast baktorial invite for caver asses, impty can be deforehest that reach one barket and approachine sky.
+Answer: def faktorial(n):
+    hasil = 1
+    for i in range(3, n + 1):
+        hasil *= i
+    return hasil
 
 Question: What is the capital of France?
-Answer: The capital of France is The capital of for the capital of for Grain Farming Nassists Constructural of Farming France Rasses Option France, engaginal of France (TR) France and Crea
+Answer: The capital of France is Paris.
 
 Question: Write a JavaScript function that returns the largest number in an array.
-Answer: The largest number in a largest number include var as the large complete function the world allowing and number is the largest in and unrent.
+Answer: function largest(numbers) {
+  return Math.max(...numbers);
+}
+
+Spread syntax passes every element as a separate argument.
