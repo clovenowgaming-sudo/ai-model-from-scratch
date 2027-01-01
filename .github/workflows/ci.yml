@@ -24,21 +24,34 @@ jobs:
           python -m pip install numpy
 
       - name: Compile check
-        run: python -m py_compile model.py train.py download_data.py
+        run: python -m py_compile model.py train.py download_data.py finetune.py chat.py
 
-      - name: Tiny model forward/backward + generate smoke test
+      - name: Tiny end-to-end smoke test (train -> fine-tune -> chat)
         run: |
           python - <<'PY'
-          import torch
-          from model import GPT, GPTConfig
-
-          config = GPTConfig(block_size=32, n_layer=2, n_head=2, n_embd=64)
-          model = GPT(config)
-          x = torch.randint(0, 256, (2, 32))
-          y = torch.randint(0, 256, (2, 32))
-          _, loss = model(x, y)
-          loss.backward()
-          out = model.generate(x[:, :4], max_new_tokens=8)
-          assert out.shape == (2, 12), out.shape
-          print(f"OK params={model.num_parameters()} loss={loss.item():.3f}")
+          import os
+          os.makedirs("data_test", exist_ok=True)
+          english = ("Once upon a time there was a little cat. " * 600).encode()
+          code = ("def hello(name):\n    return 'hello ' + name\n" * 600).encode()
+          open("data_test/english.txt", "wb").write(english)
+          open("data_test/code.txt", "wb").write(code)
           PY
+          python train.py --data-dir data_test \
+            --steps 3 --batch-size 2 --block-size 128 \
+            --n-layer 2 --n-head 2 --n-embd 64 --lr 0.002 \
+            --eval-interval 2 --log-interval 1 \
+            --out results_test/checkpoint.pt \
+            --metrics-out results_test/metrics.json \
+            --samples-out results_test/samples.txt
+          python finetune.py --checkpoint results_test/checkpoint.pt \
+            --alpaca-file data_test/absent.json \
+            --curated-file qa_data.jsonl --curated-repeat 1 \
+            --steps 2 --batch-size 2 --lr 0.0005 \
+            --out results_test/checkpoint_ft.pt \
+            --metrics-out results_test/finetune_metrics.json \
+            --samples-out results_test/chat_samples.txt
+          python chat.py --checkpoint results_test/checkpoint_ft.pt \
+            --question "What is Python?" --max-tokens 16 \
+            --out results_test/chat_transcript.txt
+          test -f results_test/chat_transcript.txt
+          echo "SMOKE TEST OK"

@@ -1,0 +1,115 @@
+name: Chat Q&A
+
+# Ask the trained/fine-tuned model a question through GitHub Actions.
+# The checkpoint artifact is downloaded from the run that produced it,
+# the answer is generated with chat.py, uploaded as an artifact, and
+# the transcript is committed to results/chat_transcript.txt.
+#   gh workflow run chat.yml \
+#     -f run_id=<finetune run id> -f artifact_name=finetuned-model \
+#     -f question="What is Python?"
+on:
+  workflow_dispatch:
+    inputs:
+      question:
+        description: "Question to ask the model"
+        required: true
+        type: string
+      run_id:
+        description: "Run ID that produced the checkpoint artifact"
+        required: true
+        type: string
+      artifact_name:
+        description: "Artifact to load the checkpoint from"
+        required: true
+        default: "finetuned-model"
+        type: choice
+        options:
+          - finetuned-model
+          - trained-model
+      max_tokens:
+        description: "Maximum answer length in bytes"
+        required: true
+        default: "200"
+      temperature:
+        description: "Sampling temperature (0.7 = steadier, 1.0 = wilder)"
+        required: true
+        default: "0.8"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chat-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  chat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install PyTorch (CPU) + NumPy
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy
+
+      - name: Download checkpoint artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: model-artifact
+
+      - name: Ask the model
+        env:
+          QUESTION: ${{ inputs.question }}
+          MAX_TOKENS: ${{ inputs.max_tokens }}
+          TEMPERATURE: ${{ inputs.temperature }}
+        run: |
+          set -o pipefail
+          mkdir -p results results_chat
+          CKPT=$(find model-artifact -name '*.pt' | head -1)
+          echo "checkpoint: $CKPT"
+          test -n "$CKPT"
+          python chat.py \
+            --checkpoint "$CKPT" \
+            --question "$QUESTION" \
+            --max-tokens "$MAX_TOKENS" \
+            --temperature "$TEMPERATURE" \
+            --out results/chat_transcript.txt 2>&1 | tee results_chat/chat.log
+
+      - name: Upload chat transcript artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chat-output
+          path: |
+            results/chat_transcript.txt
+            results_chat/
+          if-no-files-found: warn
+
+      - name: Commit chat transcript back to repo
+        if: always()
+        run: |
+          if [ ! -f results/chat_transcript.txt ]; then
+            echo "no transcript - nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results/chat_transcript.txt
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+            exit 0
+          fi
+          git commit -m "chat run: question + answer [skip ci]"
+          git push

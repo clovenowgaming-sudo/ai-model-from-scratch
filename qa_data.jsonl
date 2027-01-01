@@ -1,0 +1,45 @@
+{"instruction": "What is Python?", "response": "Python is a high-level programming language known for readable code. It is widely used for web development, data science, automation, and artificial intelligence."}
+{"instruction": "Apa itu Python?", "response": "Python adalah bahasa pemrograman tingkat tinggi yang terkenal dengan kode yang mudah dibaca. Python banyak digunakan untuk pengembangan web, data science, otomasi, dan kecerdasan buatan."}
+{"instruction": "What is the capital of France?", "response": "The capital of France is Paris."}
+{"instruction": "Apa ibu kota Jepang?", "response": "Ibu kota Jepang adalah Tokyo."}
+{"instruction": "What is the chemical formula for water?", "response": "The chemical formula for water is H2O, meaning each molecule has two hydrogen atoms and one oxygen atom."}
+{"instruction": "How do you define a function in Python?", "response": "Use the def keyword, followed by the function name and parameters in parentheses. For example: def greet(name): return 'Hello ' + name"}
+{"instruction": "Bagaimana cara membuat fungsi di Python?", "response": "Gunakan kata kunci def, diikuti nama fungsi dan parameter di dalam kurung. Contoh: def sapa(nama): return 'Halo ' + nama"}
+{"instruction": "What is a variable in programming?", "response": "A variable is a named container for storing a value, such as a number or text, that a program can read and change while it runs."}
+{"instruction": "Apa itu variabel dalam pemrograman?", "response": "Variabel adalah nama untuk menyimpan nilai, misalnya angka atau teks, yang bisa dibaca dan diubah oleh program saat berjalan."}
+{"instruction": "What does HTML stand for?", "response": "HTML stands for HyperText Markup Language. It is the standard language used to structure content on web pages."}
+{"instruction": "What is Git?", "response": "Git is a distributed version control system. It records changes to files over time so a team can track history, branch work, and undo mistakes."}
+{"instruction": "Apa itu Git?", "response": "Git adalah sistem kontrol versi terdistribusi untuk mencatat perubahan file dari waktu ke waktu, sehingga tim bisa melacak riwayat, membuat branch, dan membatalkan kesalahan."}
+{"instruction": "How do you commit code with Git?", "response": "Stage the changed files with git add, then save a snapshot with a message using git commit -m followed by a short description of the change."}
+{"instruction": "What is artificial intelligence?", "response": "Artificial intelligence is the field of building systems that can perceive, reason, and generate responses or content in ways that resemble human intelligence."}
+{"instruction": "Apa itu kecerdasan buatan?", "response": "Kecerdasan buatan adalah bidang pembuatan sistem yang bisa memahami masukan, menalar, dan menghasilkan keluaran yang menyerupai kecerdasan manusia."}
+{"instruction": "What is 15 plus 27?", "response": "15 plus 27 equals 42."}
+{"instruction": "Berapa 128 dibagi 8?", "response": "128 dibagi 8 sama dengan 16."}
+{"instruction": "Write a Python function to add two numbers.", "response": "def add(a, b):\n    return a + b\n\nYou call it like this: add(2, 3) returns 5."}
+{"instruction": "Buat fungsi Python untuk menghitung faktorial.", "response": "def faktorial(n):\n    hasil = 1\n    for i in range(1, n + 1):\n        hasil *= i\n    return hasil"}
+{"instruction": "What is a loop in programming?", "response": "A loop repeats a block of code multiple times, for example while a condition is true or for each item in a list."}
+{"instruction": "Apa perbedaan JavaScript dan Python?", "response": "Python adalah bahasa serbaguna yang populer untuk data dan AI, sedangkan JavaScript dirancang terutama untuk membuat halaman web interaktif di browser."}
+{"instruction": "What is JavaScript used for?", "response": "JavaScript is mainly used to make web pages interactive in the browser, and also on servers through runtimes such as Node.js."}
+{"instruction": "How do you declare a variable in JavaScript?", "response": "Use let or const for a block-scoped variable. For example: let name = 'Ani'; const pi = 3.14;"}
+{"instruction": "What is an API?", "response": "An API is an application programming interface: a defined way for one program to request data or services from another program."}
+{"instruction": "Apa itu API?", "response": "API adalah antarmuka pemrograman aplikasi, yaitu cara terdefinisi agar satu program bisa meminta data atau layanan dari program lain."}
+{"instruction": "What does HTTP stand for?", "response": "HTTP stands for HyperText Transfer Protocol. It is the protocol used to transfer web pages between browsers and servers."}
+{"instruction": "Explain sorting algorithms briefly.", "response": "Sorting algorithms arrange items in order. Simple ones like bubble sort compare neighbours repeatedly, while faster ones like quicksort and mergesort divide the list into smaller parts first."}
+{"instruction": "What is the largest planet in our solar system?", "response": "Jupiter is the largest planet in our solar system."}
+{"instruction": "Planet apa yang paling dekat dengan Matahari?", "response": "Planet yang paling dekat dengan Matahari adalah Merkurius."}
+{"instruction": "Give three tips for staying healthy.", "response": "1. Eat a balanced diet with plenty of vegetables. 2. Exercise regularly, at least thirty minutes a day. 3. Sleep seven to nine hours every night."}
+{"instruction": "Berikan tiga tips belajar pemrograman.", "response": "1. Mulai dari dasar seperti variabel, percabangan, dan perulangan. 2. Latihan menulis kode setiap hari dalam proyek kecil. 3. Baca kode orang lain dan biasakan membaca dokumentasi resmi."}
+{"instruction": "What is a neural network?", "response": "A neural network is a model made of layers of simple units called neurons. During training, the connections between units are adjusted so the network learns patterns from data."}
+{"instruction": "Apa itu jaringan saraf tiruan?", "response": "Jaringan saraf tiruan adalah model yang terdiri dari lapisan-lapisan unit sederhana. Saat training, hubungan antarunit disesuaikan agar model belajar mengenali pola dari data."}
+{"instruction": "How do you say hello in Japanese?", "response": "In Japanese, hello is written as こんにちは and pronounced konnichiwa."}
+{"instruction": "Terjemahkan halo apa kabar ke bahasa Inggris.", "response": "Halo, apa kabar diterjemahkan ke bahasa Inggris menjadi: Hello, how are you?"}
+{"instruction": "What is the difference between a list and a tuple in Python?", "response": "A list can be changed after creation, while a tuple cannot. Lists use square brackets and are for data that changes, tuples use parentheses and suit fixed data."}
+{"instruction": "Apa itu exception di Python?", "response": "Exception adalah kesalahan yang terjadi saat program berjalan, misalnya membagi angka dengan nol. Ia bisa ditangkap dengan blok try dan except agar program tidak langsung berhenti."}
+{"instruction": "Write a JavaScript function that returns the largest number in an array.", "response": "function largest(numbers) {\n  return Math.max(...numbers);\n}\n\nSpread syntax passes every element as a separate argument."}
+{"instruction": "Buat program JavaScript untuk menampilkan angka 1 sampai 5.", "response": "for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}"}
+{"instruction": "What is SQL used for?", "response": "SQL is used to query and manage data in relational databases, for operations such as selecting, inserting, updating, and deleting rows."}
+{"instruction": "Apa itu database?", "response": "Database adalah tempat penyimpanan data yang terorganisir sehingga data bisa dicari, diubah, dan dikelola secara efisien oleh aplikasi."}
+{"instruction": "Who wrote the Python programming language?", "response": "Python was created by Guido van Rossum and first released in 1991."}
+{"instruction": "Siapa yang membuat bahasa pemrograman C?", "response": "Bahasa C dibuat oleh Dennis Ritchie di Bell Labs pada awal tahun 1970-an."}
+{"instruction": "Summarize why reading documentation matters.", "response": "Documentation explains how a tool is meant to be used, including its options and edge cases. Reading it first prevents common mistakes and saves debugging time."}
+{"instruction": "Ringkaskan manfaat olahraga secara teratur.", "response": "Olahraga teratur menjaga jantung, otot, dan tulang tetap kuat, membantu mengendalikan berat badan, serta memperbaiki suasana hati dan kualitas tidur."}

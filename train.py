@@ -2,12 +2,16 @@
 Actions (see .github/workflows/train.yml); can also run anywhere with
 PyTorch installed.
 
+Corpus files are memory-mapped from disk, so multi-GB corpora do not
+need to fit in RAM. Each step samples random chunks proportional to
+corpus size; the last 1% of every file is held out as validation.
+
 Examples:
-  # Fresh training (defaults match the Actions workflow)
-  python train.py --steps 1800 --batch-size 16 --block-size 192
+  # Fresh pretraining (defaults match the Actions workflow)
+  python train.py --steps 3000 --batch-size 16 --block-size 384
 
   # Continue older weights for another run (larger dataset / more steps)
-  python train.py --init-from results/checkpoint.pt --steps 5000 ...
+  python train.py --init-from results/checkpoint.pt --steps 3000 ...
 """
 
 import argparse
@@ -31,34 +35,49 @@ PROMPTS = [
 ]
 
 
-def load_corpus(path):
-    if not os.path.exists(path) or os.path.getsize(path) == 0:
-        print(f"WARNING: {path} missing/empty, treating as empty corpus")
-        return b""
-    with open(path, "rb") as f:
-        return f.read()
+def corpus_segments(paths, block_size):
+    """Split each corpus file into (train, val) memmap segments."""
+    train_segs, val_segs = [], []
+    for path in paths:
+        if not os.path.exists(path) or os.path.getsize(path) == 0:
+            print(f"WARNING: {path} missing/empty, skipping")
+            continue
+        arr = np.memmap(path, dtype=np.uint8, mode="r")
+        if len(arr) <= block_size + 2:
+            print(f"WARNING: {path} too small ({len(arr)} bytes), skipping")
+            continue
+        split = int(0.99 * len(arr))
+        train_segs.append((arr, 0, split))
+        val_segs.append((arr, split, len(arr) - split))
+        print(f"{path}: {len(arr) / 1e6:.1f} MB")
+    return train_segs, val_segs
 
 
-def split_corpus(data):
-    n = int(0.99 * len(data))
-    return data[:n], data[n:]
+def total_len(segments):
+    return sum(s[2] for s in segments)
 
 
-def get_batch(data, block_size, batch_size, device, rng):
-    ix = [rng.randrange(0, len(data) - block_size - 1) for _ in range(batch_size)]
-    x = np.stack([np.frombuffer(data[i:i + block_size], dtype=np.uint8) for i in ix])
-    y = np.stack([np.frombuffer(data[i + 1:i + 1 + block_size], dtype=np.uint8) for i in ix])
-    return (torch.from_numpy(x.astype(np.int64)).to(device),
-            torch.from_numpy(y.astype(np.int64)).to(device))
+def get_batch(segments, block_size, batch_size, device, rng):
+    weights = [s[2] for s in segments]
+    x = np.empty((batch_size, block_size), dtype=np.int64)
+    y = np.empty((batch_size, block_size), dtype=np.int64)
+    for i in range(batch_size):
+        arr, start, length = rng.choices(segments, weights=weights)[0]
+        off = start + rng.randrange(0, length - block_size - 1)
+        x[i] = arr[off:off + block_size]
+        y[i] = arr[off + 1:off + 1 + block_size]
+    return torch.from_numpy(x).to(device), torch.from_numpy(y).to(device)
 
 
 @torch.no_grad()
-def evaluate(model, data, block_size, batch_size, device, batches=10):
+def evaluate(model, segments, block_size, batch_size, device, batches=10):
+    if total_len(segments) <= block_size + 1:
+        return None
     model.eval()
     losses = []
     rng = random.Random(1234)
     for _ in range(batches):
-        x, y = get_batch(data, block_size, batch_size, device, rng)
+        x, y = get_batch(segments, block_size, batch_size, device, rng)
         _, loss = model(x, y)
         losses.append(loss.item())
     model.train()
@@ -79,16 +98,16 @@ def main():
     ap.add_argument("--metrics-out", default="results/metrics.json")
     ap.add_argument("--samples-out", default="results/samples.txt")
     ap.add_argument("--init-from", default="", help="checkpoint to initialise weights from")
-    ap.add_argument("--steps", type=int, default=1800)
+    ap.add_argument("--steps", type=int, default=3000)
     ap.add_argument("--batch-size", type=int, default=16)
-    ap.add_argument("--block-size", type=int, default=192)
-    ap.add_argument("--n-layer", type=int, default=4)
-    ap.add_argument("--n-head", type=int, default=4)
-    ap.add_argument("--n-embd", type=int, default=256)
+    ap.add_argument("--block-size", type=int, default=384)
+    ap.add_argument("--n-layer", type=int, default=6)
+    ap.add_argument("--n-head", type=int, default=6)
+    ap.add_argument("--n-embd", type=int, default=384)
     ap.add_argument("--lr", type=float, default=2e-3)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--log-interval", type=int, default=25)
-    ap.add_argument("--eval-interval", type=int, default=300)
+    ap.add_argument("--eval-interval", type=int, default=500)
     args = ap.parse_args()
 
     torch.manual_seed(args.seed)
@@ -97,16 +116,13 @@ def main():
     torch.set_num_threads(os.cpu_count() or 1)
     print(f"device={device} threads={torch.get_num_threads()}")
 
-    english = load_corpus(os.path.join(args.data_dir, "english.txt"))
-    code = load_corpus(os.path.join(args.data_dir, "code.txt"))
-    if not english and not code:
-        raise SystemExit("no training data found - run download_data.py first")
-    eng_tr, eng_val = split_corpus(english)
-    code_tr, code_val = split_corpus(code)
-    train_data = eng_tr + b"\n\n" + code_tr
-    val_data = eng_val + b"\n\n" + code_val
-    print(f"train bytes: english={len(eng_tr)} code={len(code_tr)} "
-          f"| val bytes: english={len(eng_val)} code={len(code_val)}")
+    paths = [os.path.join(args.data_dir, "english.txt"),
+             os.path.join(args.data_dir, "code.txt")]
+    sizes = {p: (os.path.getsize(p) if os.path.exists(p) else 0) for p in paths}
+    train_segs, val_segs = corpus_segments(paths, args.block_size)
+    if not train_segs:
+        raise SystemExit("no usable training data - run download_data.py first")
+    print(f"train bytes: {total_len(train_segs)}  val bytes: {total_len(val_segs)}")
 
     config = GPTConfig(block_size=args.block_size, n_layer=args.n_layer,
                        n_head=args.n_head, n_embd=args.n_embd)
@@ -114,7 +130,10 @@ def main():
     print(f"parameters: {model.num_parameters() / 1e6:.2f}M  config={asdict(config)}")
 
     if args.init_from:
-        ckpt = torch.load(args.init_from, map_location=device)
+        try:
+            ckpt = torch.load(args.init_from, map_location=device, weights_only=True)
+        except Exception:
+            ckpt = torch.load(args.init_from, map_location=device, weights_only=False)
         model.load_state_dict(ckpt["model"])
         print(f"initialised weights from {args.init_from} "
               f"(previous step {ckpt.get('step')}, loss {ckpt.get('loss')})")
@@ -132,7 +151,7 @@ def main():
         lr = lr_at(step, warmup, args.steps, args.lr)
         for g in optimizer.param_groups:
             g["lr"] = lr
-        x, y = get_batch(train_data, args.block_size, args.batch_size, device, rng)
+        x, y = get_batch(train_segs, args.block_size, args.batch_size, device, rng)
         _, loss = model(x, y)
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
@@ -145,18 +164,22 @@ def main():
 
         if step % args.log_interval == 0 or step == args.steps - 1:
             elapsed = time.time() - t0
+            per_step = elapsed / (step + 1)
+            eta = per_step * (args.steps - step - 1)
             print(f"step {step:6d}/{args.steps} loss {loss.item():.4f} "
-                  f"lr {lr:.2e} elapsed {elapsed:.0f}s "
+                  f"lr {lr:.2e} elapsed {elapsed:.0f}s eta {eta:.0f}s "
                   f"tokens/s {tokens_seen / max(elapsed, 1e-9):.0f}", flush=True)
         if step > 0 and step % args.eval_interval == 0:
-            val = evaluate(model, val_data, args.block_size, args.batch_size, device)
-            best_val = val if best_val is None else min(best_val, val)
-            print(f"  step {step}: val loss {val:.4f}", flush=True)
+            val = evaluate(model, val_segs, args.block_size, args.batch_size, device)
+            if val is not None:
+                best_val = val if best_val is None else min(best_val, val)
+                print(f"  step {step}: val loss {val:.4f}", flush=True)
             torch.save({"config": asdict(config), "model": model.state_dict(),
                         "step": step, "loss": loss.item()}, args.out)
 
-    final_val = evaluate(model, val_data, args.block_size, args.batch_size, device)
-    best_val = final_val if best_val is None else min(best_val, final_val)
+    final_val = evaluate(model, val_segs, args.block_size, args.batch_size, device)
+    if final_val is not None:
+        best_val = final_val if best_val is None else min(best_val, final_val)
     elapsed = time.time() - t0
     torch.save({"config": asdict(config), "model": model.state_dict(),
                 "step": args.steps, "loss": final_loss}, args.out)
@@ -187,9 +210,12 @@ def main():
         "final_val_loss": final_val,
         "best_val_loss": best_val,
         "best_val_perplexity_bytes": math.exp(best_val) if best_val else None,
-        "english_bytes": len(english),
-        "code_bytes": len(code),
+        "corpus_bytes": sizes,
+        "train_bytes": total_len(train_segs),
+        "val_bytes": total_len(val_segs),
         "elapsed_seconds": round(elapsed, 1),
+        "seconds_per_step": round(elapsed / max(1, args.steps), 3),
+        "tokens_per_second": round(tokens_seen / max(elapsed, 1e-9), 1),
         "device": device,
         "init_from": args.init_from or None,
     }

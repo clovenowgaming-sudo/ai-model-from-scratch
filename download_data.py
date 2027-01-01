@@ -9,6 +9,9 @@ concatenated into one text file, capped per repository so every language
 is represented. Increase the *_max_mb values for a much larger dataset;
 the limits exist so a single GitHub Actions run stays inside its disk
 and time budget.
+
+Chat fine-tuning (finetune.py): the Alpaca 52k instruction dataset
+(instruction/input/output JSON) from the stanford_alpaca GitHub repo.
 """
 
 import argparse
@@ -19,6 +22,11 @@ import urllib.request
 TINYSTORIES_URL = (
     "https://huggingface.co/datasets/roneneldan/TinyStories/"
     "resolve/main/TinyStories-train.txt"
+)
+
+ALPACA_URL = (
+    "https://raw.githubusercontent.com/tatsu-lab/stanford_alpaca/"
+    "main/alpaca_data.json"
 )
 
 CODE_REPOS = [
@@ -85,10 +93,12 @@ def extract_code(tar_path, out, repo_label, quota_bytes, already_written):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", default="data")
-    ap.add_argument("--english-max-mb", type=float, default=48)
-    ap.add_argument("--code-max-mb", type=float, default=48)
+    ap.add_argument("--english-max-mb", type=float, default=2100)
+    ap.add_argument("--code-max-mb", type=float, default=3000)
     ap.add_argument("--skip-english", action="store_true")
     ap.add_argument("--skip-code", action="store_true")
+    ap.add_argument("--skip-alpaca", action="store_true",
+                    help="skip the Alpaca Q&A dataset used for fine-tuning")
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -128,6 +138,15 @@ def main():
                     if os.path.exists(tar_path):
                         os.remove(tar_path)
         print(f"code.txt: {os.path.getsize(code_path) / 1e6:.1f} MB")
+
+    if not args.skip_alpaca:
+        dest = os.path.join(args.out_dir, "alpaca.json")
+        print(f"Alpaca Q&A dataset <- {ALPACA_URL}")
+        try:
+            n = download_limited(dest=dest, url=ALPACA_URL, max_bytes=None)
+            print(f"alpaca.json: {n / 1e6:.1f} MB")
+        except Exception as e:  # fine-tuning can still use qa_data.jsonl
+            print(f"WARNING: Alpaca download failed: {e}")
 
 
 if __name__ == "__main__":

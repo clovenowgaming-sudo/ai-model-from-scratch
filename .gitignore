@@ -2,4 +2,8 @@ data/
 __pycache__/
 *.pyc
 .venv/
-results/*.pt
+*.pt
+pretrain-artifact/
+model-artifact/
+data_test/
+results_test/

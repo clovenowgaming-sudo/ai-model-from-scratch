@@ -1,16 +1,23 @@
 name: Train AI Model
 
-# Heavy work (installing PyTorch, downloading the corpora, training)
-# runs here on GitHub-hosted runners. Dispatch manually from the
-# Actions tab or with:
-#   gh workflow run train.yml -f steps=1800
+# Pretraining (large run). Heavy work (installing PyTorch, downloading
+# the corpora, training) runs here on GitHub-hosted runners. Dispatch:
+#   gh workflow run train.yml -f steps=3000
+# Then fine-tune with finetune.yml and chat with chat.yml.
+#
+# Note on dataset size: english_max_mb above the actual TinyStories
+# size (~2.1 GB) simply downloads the whole file; code_max_mb above
+# what the five source repos contain extracts everything available.
+# A GitHub-hosted runner has ~14 GB disk and a 6-hour job limit, so
+# tens of GB of *training tokens* are not reachable from here no
+# matter the cap - steps x batch x context is the real budget.
 on:
   workflow_dispatch:
     inputs:
       steps:
         description: "Training steps"
         required: true
-        default: "1800"
+        default: "3000"
       batch_size:
         description: "Batch size"
         required: true
@@ -18,27 +25,27 @@ on:
       block_size:
         description: "Context length (tokens/bytes)"
         required: true
-        default: "192"
+        default: "384"
       n_layer:
         description: "Transformer layers"
         required: true
-        default: "4"
+        default: "6"
       n_embd:
         description: "Model width (n_head = n_embd / 64)"
         required: true
-        default: "256"
+        default: "384"
       lr:
         description: "Peak learning rate"
         required: true
         default: "0.002"
       english_max_mb:
-        description: "English corpus download cap (MB)"
+        description: "English corpus download cap (MB; TinyStories full is ~2100)"
         required: true
-        default: "48"
+        default: "2100"
       code_max_mb:
         description: "Code corpus download cap, total across repos (MB)"
         required: true
-        default: "48"
+        default: "3000"
 
 permissions:
   contents: write
@@ -66,12 +73,12 @@ jobs:
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install numpy
 
-      - name: Download datasets (English + multi-language code)
+      - name: Download datasets (English full + multi-language code)
         env:
           ENGLISH_MAX_MB: ${{ inputs.english_max_mb }}
           CODE_MAX_MB: ${{ inputs.code_max_mb }}
         run: |
-          python download_data.py \
+          python download_data.py --skip-alpaca \
             --english-max-mb "$ENGLISH_MAX_MB" \
             --code-max-mb "$CODE_MAX_MB"
           du -h data/*.txt
@@ -122,5 +129,5 @@ jobs:
             echo "no changes to commit"
             exit 0
           fi
-          git commit -m "training run: metrics + samples [skip ci]"
+          git commit -m "training run (large): metrics + samples [skip ci]"
           git push
