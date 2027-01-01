@@ -126,12 +126,25 @@ class GPT(nn.Module):
         return logits, loss
 
     @torch.no_grad()
-    def generate(self, idx, max_new_tokens, temperature=0.8, top_k=40):
+    def generate(self, idx, max_new_tokens, temperature=0.8, top_k=40,
+                 repetition_penalty=1.0):
         self.eval()
+        prompt_len = idx.shape[1]
         for _ in range(max_new_tokens):
             idx_cond = idx[:, -self.config.block_size:]
             logits, _ = self(idx_cond)
-            logits = logits[:, -1, :] / temperature
+            logits = logits[:, -1, :]
+            if repetition_penalty != 1.0 and idx.shape[1] > prompt_len:
+                # Penalise tokens already generated (not prompt tokens) so
+                # the sampler cannot fall into short repetition loops.
+                for b in range(idx.shape[0]):
+                    seen = torch.unique(idx[b, prompt_len:])
+                    if seen.numel():
+                        vals = logits[b, seen]
+                        logits[b, seen] = torch.where(
+                            vals > 0, vals / repetition_penalty,
+                            vals * repetition_penalty)
+            logits = logits / temperature
             if top_k is not None and top_k > 0:
                 v, _ = torch.topk(logits, min(top_k, logits.size(-1)))
                 logits[logits < v[:, [-1]]] = float("-inf")

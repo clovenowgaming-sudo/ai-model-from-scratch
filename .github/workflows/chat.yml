@@ -31,9 +31,13 @@ on:
         required: true
         default: "200"
       temperature:
-        description: "Sampling temperature (0.7 = steadier, 1.0 = wilder)"
+        description: "Sampling temperature (0.5 = steadier, 1.0 = wilder)"
         required: true
-        default: "0.8"
+        default: "0.6"
+      repetition_penalty:
+        description: "Repetition penalty (>1 discourages repeated tokens)"
+        required: true
+        default: "1.1"
 
 permissions:
   contents: write
@@ -74,6 +78,7 @@ jobs:
           QUESTION: ${{ inputs.question }}
           MAX_TOKENS: ${{ inputs.max_tokens }}
           TEMPERATURE: ${{ inputs.temperature }}
+          REPETITION_PENALTY: ${{ inputs.repetition_penalty }}
         run: |
           set -o pipefail
           mkdir -p results results_chat
@@ -85,6 +90,7 @@ jobs:
             --question "$QUESTION" \
             --max-tokens "$MAX_TOKENS" \
             --temperature "$TEMPERATURE" \
+            --repetition-penalty "$REPETITION_PENALTY" \
             --out results/chat_transcript.txt 2>&1 | tee results_chat/chat.log
 
       - name: Upload chat transcript artifact

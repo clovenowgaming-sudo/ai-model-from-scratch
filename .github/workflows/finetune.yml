@@ -14,7 +14,7 @@ on:
       steps:
         description: "Fine-tuning steps"
         required: true
-        default: "400"
+        default: "2000"
       batch_size:
         description: "Batch size"
         required: true
@@ -22,11 +22,11 @@ on:
       lr:
         description: "Peak learning rate (keep lower than pretraining)"
         required: true
-        default: "0.0005"
+        default: "0.0008"
       curated_repeat:
         description: "Repeat factor for qa_data.jsonl"
         required: true
-        default: "30"
+        default: "150"
 
 permissions:
   contents: write

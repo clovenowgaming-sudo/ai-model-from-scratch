@@ -43,3 +43,59 @@
 {"instruction": "Siapa yang membuat bahasa pemrograman C?", "response": "Bahasa C dibuat oleh Dennis Ritchie di Bell Labs pada awal tahun 1970-an."}
 {"instruction": "Summarize why reading documentation matters.", "response": "Documentation explains how a tool is meant to be used, including its options and edge cases. Reading it first prevents common mistakes and saves debugging time."}
 {"instruction": "Ringkaskan manfaat olahraga secara teratur.", "response": "Olahraga teratur menjaga jantung, otot, dan tulang tetap kuat, membantu mengendalikan berat badan, serta memperbaiki suasana hati dan kualitas tidur."}
+{"instruction": "How do I reverse a string in Python?", "response": "Use slicing with a step of -1: reversed_text = text[::-1]. For example, 'abc'[::-1] gives 'cba'."}
+{"instruction": "Bagaimana cara membalik string di Python?", "response": "Gunakan slicing dengan langkah -1: teks_balik = teks[::-1]. Contohnya, 'abc'[::-1] menghasilkan 'cba'."}
+{"instruction": "How do you read a text file in Python?", "response": "Open the file with a with block and read its contents: with open('data.txt', encoding='utf-8') as f: text = f.read()"}
+{"instruction": "Bagaimana cara menulis file teks dengan Python?", "response": "Gunakan blok with lalu panggil write: with open('catatan.txt', 'w', encoding='utf-8') as f: f.write('halo dunia')"}
+{"instruction": "Write a Python function to check if a number is even.", "response": "def is_even(n):\n    return n % 2 == 0\n\nIt returns True for even numbers such as 4 and False for odd numbers such as 7."}
+{"instruction": "Buat fungsi Python untuk mengecek bilangan prima.", "response": "def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True"}
+{"instruction": "Write a Python function to compute the nth Fibonacci number.", "response": "def fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a"}
+{"instruction": "Bagaimana cara mengurutkan list dari terbesar ke terkecil di Python?", "response": "Gunakan metode sort dengan reverse=True: angka.sort(reverse=True). Hasilnya list terurut menurun."}
+{"instruction": "How do you sort a list in descending order in Python?", "response": "Call the sort method with reverse=True, for example numbers.sort(reverse=True), or use sorted(numbers, reverse=True) to get a new sorted list."}
+{"instruction": "What is a dictionary in Python?", "response": "A dictionary stores key-value pairs, for example scores = {'Ani': 90, 'Budi': 85}. You access a value by its key, such as scores['Ani']."}
+{"instruction": "Apa itu dictionary di Python?", "response": "Dictionary adalah struktur data pasangan kunci-nilai, contohnya nilai = {'Ani': 90, 'Budi': 85}. Nilainya diakses memakai kunci, misalnya nilai['Ani']."}
+{"instruction": "How do you loop over a dictionary in Python?", "response": "Iterate over its items: for key, value in scores.items(): print(key, value). Each iteration gives one key and its value."}
+{"instruction": "What is a class in Python?", "response": "A class is a blueprint for creating objects with their own attributes and methods. For example, class Dog: pass defines a Dog type you can instantiate with Dog()."}
+{"instruction": "Apa itu class dalam pemrograman berorientasi objek?", "response": "Class adalah cetak biru untuk membuat objek yang memiliki atribut dan metode sendiri. Dari class Dog kita bisa membuat banyak objek anjing dengan atribut berbeda."}
+{"instruction": "Give an example of a list comprehension in Python.", "response": "squares = [x * x for x in range(10)] builds a list of the squares of 0 to 9 in one compact expression."}
+{"instruction": "How do you handle a division by zero error in Python?", "response": "Wrap the risky code in a try block and catch the exception: try: result = 10 / 0 except ZeroDivisionError: result = 0"}
+{"instruction": "How do you reverse an array in JavaScript?", "response": "Use the reverse method: const reversed = [1, 2, 3].reverse(); which gives [3, 2, 1]. Note that reverse mutates the original array."}
+{"instruction": "Write a JavaScript arrow function that doubles a number.", "response": "const double = (x) => x * 2;\n\nCalling double(5) returns 10."}
+{"instruction": "How do you print hello world in Java?", "response": "Create a class with a main method: public class Main { public static void main(String[] args) { System.out.println('Hello, world!'); } }"}
+{"instruction": "What is HTML used for?", "response": "HTML is used to structure the content of a web page, such as headings, paragraphs, links, images, and forms, using elements called tags."}
+{"instruction": "What does CSS stand for?", "response": "CSS stands for Cascading Style Sheets. It controls the presentation of a web page, such as colors, fonts, spacing, and layout."}
+{"instruction": "Write a simple HTML page structure.", "response": "<!DOCTYPE html>\n<html>\n<head><title>My Page</title></head>\n<body><h1>Hello</h1><p>Welcome.</p></body>\n</html>"}
+{"instruction": "How do you select all columns from a table in SQL?", "response": "Use SELECT * FROM table_name; The asterisk means all columns. For example: SELECT * FROM students;"}
+{"instruction": "What is a join in SQL?", "response": "A join combines rows from two or more tables based on a related column, for example matching orders to customers through a customer id."}
+{"instruction": "How do you create a new branch in Git?", "response": "Run git branch new-feature to create it, then git switch new-feature to move to it. The shortcut git switch -c new-feature does both."}
+{"instruction": "What is the difference between git merge and git rebase?", "response": "Merge creates a merge commit that joins two histories, while rebase replays your commits on top of another branch to keep a linear history."}
+{"instruction": "What is Docker?", "response": "Docker is a platform for packaging applications and their dependencies into containers, so the same application runs consistently on any machine."}
+{"instruction": "Apa itu Docker?", "response": "Docker adalah platform untuk mengemas aplikasi beserta dependensinya ke dalam container, sehingga aplikasi yang sama berjalan konsisten di mesin mana pun."}
+{"instruction": "How do you list files in a Linux terminal?", "response": "Run the ls command. Variants include ls -l for a detailed listing and ls -a to also show hidden files."}
+{"instruction": "What is photosynthesis?", "response": "Photosynthesis is the process by which green plants use sunlight, water, and carbon dioxide to produce glucose and oxygen."}
+{"instruction": "Apa itu fotosintesis?", "response": "Fotosintesis adalah proses tumbuhan hijau mengubah cahaya matahari, air, dan karbon dioksida menjadi glukosa dan oksigen."}
+{"instruction": "What force keeps planets in orbit around the Sun?", "response": "Gravity keeps the planets in orbit around the Sun, pulling them toward the Sun while their motion carries them forward."}
+{"instruction": "Apa gaya yang menarik benda ke bumi?", "response": "Gaya gravitasi menarik benda menuju bumi, karena itu benda yang dijatuhkan selalu jatuh ke bawah."}
+{"instruction": "What is the largest ocean on Earth?", "response": "The Pacific Ocean is the largest ocean on Earth."}
+{"instruction": "What is the boiling point of water at sea level?", "response": "At sea level, water boils at 100 degrees Celsius, which is 212 degrees Fahrenheit."}
+{"instruction": "How do you convert Celsius to Fahrenheit?", "response": "Multiply the Celsius temperature by 9, divide by 5, then add 32. For example, 100 degrees Celsius equals 212 degrees Fahrenheit."}
+{"instruction": "Bagaimana rumus luas segitiga?", "response": "Luas segitiga adalah setengah dikali alas dikali tinggi. Dituliskan sebagai L = 1/2 x a x t."}
+{"instruction": "What is the past tense of go?", "response": "The past tense of go is went. For example: Yesterday we went to the market."}
+{"instruction": "What is the plural of mouse?", "response": "The plural of mouse, the animal, is mice. As a computer device it is also usually mice."}
+{"instruction": "Terjemahkan terima kasih banyak ke bahasa Inggris.", "response": "Terima kasih banyak diterjemahkan ke bahasa Inggris menjadi: Thank you very much."}
+{"instruction": "Apa lawan kata dari panas?", "response": "Lawan kata dari panas adalah dingin."}
+{"instruction": "Berikan contoh kalimat persuasif yang singkat.", "response": "Contohnya: Ayo mulai belajar sepuluh menit saja hari ini, karena langkah kecil yang konsisten jauh lebih baik daripada tidak mulai sama sekali."}
+{"instruction": "What are the benefits of drinking enough water?", "response": "Drinking enough water keeps the body hydrated, helps regulate temperature, supports digestion, and helps concentration and physical performance."}
+{"instruction": "Sebutkan tiga warna primer.", "response": "Tiga warna primer dalam seni rupa adalah merah, biru, dan kuning."}
+{"instruction": "How many days are there in a leap year?", "response": "A leap year has 366 days, one extra day compared to a normal year."}
+{"instruction": "Berapa jumlah provinsi di Indonesia saat ini?", "response": "Indonesia memiliki 38 provinsi, termasuk provinsi-provinsi di Papua dan Ibu Kota Nusantara yang dibentuk dalam beberapa tahun terakhir."}
+{"instruction": "What is the speed of light in a vacuum?", "response": "The speed of light in a vacuum is about 300,000 kilometers per second."}
+{"instruction": "How do you count vowels in a string in Python?", "response": "Iterate over the characters and count those in the vowel set: count = sum(1 for ch in text.lower() if ch in 'aeiou')"}
+{"instruction": "Write a Python function to check whether a string is a palindrome.", "response": "def is_palindrome(text):\n    return text == text[::-1]\n\nIt returns True for words like 'katak' in Indonesian or 'racecar' in English."}
+{"instruction": "How does a for loop work in Python?", "response": "A for loop iterates over a sequence such as a list or range. Example: for i in range(3): print(i) prints 0, 1, and 2."}
+{"instruction": "Jelaskan apa itu fungsi dalam pemrograman.", "response": "Fungsi adalah blok kode yang diberi nama, menerima masukan berupa parameter, dan bisa menghasilkan nilai keluaran. Fungsi membuat kode terstruktur dan bisa dipakai ulang."}
+{"instruction": "What is the difference between == and = in Python?", "response": "A single equals sign = assigns a value to a variable, while a double equals sign == compares two values and returns True or False."}
+{"instruction": "How do you add an element to a list in Python?", "response": "Use the append method: numbers.append(4) adds 4 at the end of the list. Use insert to add at a specific position."}
+{"instruction": "Apa itu bug dalam perangkat lunak?", "response": "Bug adalah kesalahan atau cacat pada perangkat lunak yang menyebabkan perilaku tidak sesuai harapan, misalnya hasil hitung yang salah atau program yang berhenti tiba-tiba."}
+{"instruction": "How do you write a comment in Python?", "response": "Start the line with a hash symbol. For example: # this is a comment. Everything after the hash is ignored by Python."}
+{"instruction": "Bagaimana cara membuat komentar di JavaScript?", "response": "Gunakan dua garis miring untuk komentar satu baris, misalnya // ini komentar, atau pasangan slash-bintang untuk komentar beberapa baris."}

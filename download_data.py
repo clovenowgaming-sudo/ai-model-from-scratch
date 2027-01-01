@@ -1,10 +1,12 @@
 """Download the training corpora (run inside GitHub Actions, see train.yml).
 
 English: TinyStories train text from HuggingFace (simple, fluent English
-stories written for small language models), truncated to --english-max-mb.
+stories written for small language models), truncated to --english-max-mb,
+plus the TinyStories validation split and Shakespeare's complete works
+from Project Gutenberg appended to the same file.
 
 Code: source tarballs of major open-source projects (CPython, Go, Node,
-Ruby, Rust). Files with source-code extensions are extracted and
+Ruby, Rust, Linux kernel, VS Code). Files with source-code extensions are extracted and
 concatenated into one text file, capped per repository so every language
 is represented. Increase the *_max_mb values for a much larger dataset;
 the limits exist so a single GitHub Actions run stays inside its disk
@@ -24,6 +26,13 @@ TINYSTORIES_URL = (
     "resolve/main/TinyStories-train.txt"
 )
 
+TINYSTORIES_VALID_URL = (
+    "https://huggingface.co/datasets/roneneldan/TinyStories/"
+    "resolve/main/TinyStories-valid.txt"
+)
+
+SHAKESPEARE_URL = "https://www.gutenberg.org/files/11125/11125-0.txt"
+
 ALPACA_URL = (
     "https://raw.githubusercontent.com/tatsu-lab/stanford_alpaca/"
     "main/alpaca_data.json"
@@ -35,6 +44,8 @@ CODE_REPOS = [
     ("nodejs", "node", "main"),
     ("ruby", "ruby", "master"),
     ("rust-lang", "rust", "main"),
+    ("torvalds", "linux", "master"),
+    ("microsoft", "vscode", "main"),
 ]
 
 CODE_EXTENSIONS = {
@@ -66,6 +77,24 @@ def download_limited(url, dest, max_bytes):
             if written % (64 * 1024 * 1024) < 1024 * 1024:
                 print(f"  {written / 1e6:.0f} MB downloaded ...", flush=True)
     return written
+
+
+def append_download(url, dest, label):
+    """Download url and append it to dest behind a separator header."""
+    tmp = dest + ".tmp"
+    try:
+        n = download_limited(url, tmp, None)
+        with open(tmp, "rb") as f:
+            data = f.read()
+        with open(dest, "ab") as f:
+            f.write(f"\n\n===== {label} =====\n".encode("utf-8"))
+            f.write(data)
+        print(f"appended {label}: {n / 1e6:.1f} MB")
+    except Exception as e:  # extra corpora must not kill the run
+        print(f"WARNING: appending {label} failed: {e}")
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
 
 
 def extract_code(tar_path, out, repo_label, quota_bytes, already_written):
@@ -108,7 +137,10 @@ def main():
         print(f"English corpus <- {TINYSTORIES_URL}")
         n = download_limited(dest=dest, url=TINYSTORIES_URL,
                               max_bytes=int(args.english_max_mb * 1e6))
-        print(f"english.txt: {n / 1e6:.1f} MB")
+        print(f"english.txt (TinyStories train): {n / 1e6:.1f} MB")
+        append_download(TINYSTORIES_VALID_URL, dest, "TinyStories validation")
+        append_download(SHAKESPEARE_URL, dest, "Shakespeare complete works")
+        print(f"english.txt total: {os.path.getsize(dest) / 1e6:.1f} MB")
 
     if not args.skip_code:
         code_path = os.path.join(args.out_dir, "code.txt")

@@ -157,7 +157,7 @@ def main():
     lines = []
     for q in TEST_QUESTIONS:
         torch.manual_seed(7)
-        answer = ask(model, q, max_tokens=180, temperature=0.7, top_k=40, device=device)
+        answer = ask(model, q, max_tokens=180, temperature=0.5, top_k=40, device=device)
         lines.append(f"\nQuestion: {q}\nAnswer: {answer}\n")
     samples = "".join(lines)
     os.makedirs(os.path.dirname(args.samples_out) or ".", exist_ok=True)

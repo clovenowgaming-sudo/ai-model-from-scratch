@@ -50,11 +50,13 @@ def load_model(checkpoint_path, device):
 
 
 @torch.no_grad()
-def ask(model, question, max_tokens=200, temperature=0.8, top_k=40, device="cpu"):
+def ask(model, question, max_tokens=200, temperature=0.8, top_k=40,
+        repetition_penalty=1.1, device="cpu"):
     prompt = format_prompt(question)
     idx = torch.tensor([list(prompt)], dtype=torch.long, device=device)
     out = model.generate(idx, max_new_tokens=max_tokens,
-                         temperature=temperature, top_k=top_k)
+                         temperature=temperature, top_k=top_k,
+                         repetition_penalty=repetition_penalty)
     generated = bytes(out[0, len(prompt):].tolist()).decode("utf-8", errors="replace")
     return clean_generation(generated)
 
@@ -66,13 +68,15 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=200)
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--top-k", type=int, default=40)
+    ap.add_argument("--repetition-penalty", type=float, default=1.1)
     ap.add_argument("--out", default="", help="also write the transcript to this file")
     args = ap.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model, ckpt = load_model(args.checkpoint, device)
     answer = ask(model, args.question, args.max_tokens, args.temperature,
-                 args.top_k, device)
+                 args.top_k, repetition_penalty=args.repetition_penalty,
+                 device=device)
     transcript = (f"checkpoint: {args.checkpoint} "
                   f"(step {ckpt.get('step')}, loss {ckpt.get('loss')})\n"
                   f"device: {device}\n\n"

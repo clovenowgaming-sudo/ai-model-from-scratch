@@ -14,10 +14,15 @@ name: Train AI Model
 on:
   workflow_dispatch:
     inputs:
+      init_from_run_id:
+        description: "Optional: run ID of a previous Train run; its trained-model checkpoint is downloaded and training continues from it (empty = train from scratch)"
+        required: false
+        default: ""
+        type: string
       steps:
         description: "Training steps"
         required: true
-        default: "2500"
+        default: "3500"
       batch_size:
         description: "Batch size"
         required: true
@@ -45,7 +50,7 @@ on:
       code_max_mb:
         description: "Code corpus download cap, total across repos (MB)"
         required: true
-        default: "3000"
+        default: "6000"
 
 permissions:
   contents: write
@@ -60,6 +65,15 @@ jobs:
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+
+      - name: Download init checkpoint (optional continuation)
+        if: ${{ inputs.init_from_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: trained-model
+          run-id: ${{ inputs.init_from_run_id }}
+          github-token: ${{ github.token }}
+          path: init-artifact
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -91,10 +105,17 @@ jobs:
           N_LAYER: ${{ inputs.n_layer }}
           N_EMBD: ${{ inputs.n_embd }}
           LR: ${{ inputs.lr }}
+          INIT_RUN_ID: ${{ inputs.init_from_run_id }}
         run: |
           set -o pipefail
           mkdir -p results
           N_HEAD=$(( N_EMBD / 64 ))
+          INIT_ARG=""
+          if [ -n "$INIT_RUN_ID" ]; then
+            CKPT=$(find init-artifact -name 'checkpoint.pt' | head -1)
+            echo "continuing training from checkpoint: $CKPT"
+            INIT_ARG="--init-from $CKPT"
+          fi
           python train.py \
             --steps "$STEPS" \
             --batch-size "$BATCH_SIZE" \
@@ -103,6 +124,7 @@ jobs:
             --n-head "$N_HEAD" \
             --n-embd "$N_EMBD" \
             --lr "$LR" \
+            $INIT_ARG \
             --out results/checkpoint.pt \
             --metrics-out results/metrics.json \
             --samples-out results/samples.txt 2>&1 | tee results/training.log
