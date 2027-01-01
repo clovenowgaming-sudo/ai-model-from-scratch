@@ -50,7 +50,7 @@ def score_answer(model, prompt_bytes, answer_text, device):
     prompt_part = max(0, len(full) - len(ans))
     x = torch.tensor([full[:-1]], dtype=torch.long, device=device)
     logits, _ = model(x)
-    logp = F.log_softmax(logits[0, :-1], dim=-1)
+    logp = F.log_softmax(logits[0], dim=-1)
     targets = torch.tensor(full[1:], dtype=torch.long, device=device)
     token_logp = logp.gather(1, targets.unsqueeze(1)).squeeze(1)
     # target at position j predicts token j+1; keep answer tokens only.
