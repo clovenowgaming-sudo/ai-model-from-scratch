@@ -76,8 +76,16 @@ def main():
     writer.add_tokenizer_pre("gpt-2")
     writer.add_token_list([b2u[b] for b in range(256)])
     writer.add_token_types([gguf.TokenType.NORMAL] * 256)
-    writer.add_token_merges([])
+    # llama.cpp requires the merges key to exist, but our tokenization is
+    # purely single-byte. This dummy merge of byte 0 with itself can only
+    # trigger on text containing two consecutive NUL bytes, i.e. never
+    # for normal prompts, so encoding stays byte-by-byte.
+    writer.add_token_merges([f"{b2u[0]} {b2u[0]}"])
     writer.add_unk_token_id(0)
+    writer.add_bos_token_id(0)
+    writer.add_eos_token_id(0)
+    writer.add_add_bos_token(False)
+    writer.add_add_eos_token(False)
 
     def add(name, tensor, transpose=False):
         t = tensor.detach().to("cpu").float()

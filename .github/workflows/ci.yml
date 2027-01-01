@@ -67,7 +67,8 @@ jobs:
           assert "blk.0.attn_qkv.weight" in names, names
           assert "blk.0.attn_qkv.bias" in names, names
           assert "blk.0.ffn_down.weight" in names, names
-          print(f"GGUF OK: {len(names)} tensors")
+          assert "tokenizer.ggml.merges" in reader.fields, list(reader.fields)
+          print(f"GGUF OK: {len(names)} tensors, merges key present")
           PY
           test -f results_test/model.gguf
           echo "SMOKE TEST OK"

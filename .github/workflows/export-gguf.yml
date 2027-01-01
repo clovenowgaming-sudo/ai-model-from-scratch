@@ -101,6 +101,7 @@ jobs:
         env:
           QUESTION: ${{ inputs.question }}
         run: |
+          set -o pipefail
           curl -fsSL https://ollama.com/install.sh | sh
           ollama serve > ollama_serve.log 2>&1 &
           sleep 5
