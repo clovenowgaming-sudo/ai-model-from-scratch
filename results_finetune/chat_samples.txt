@@ -1,6 +1,6 @@
 
 Question: What is Python?
-Answer: Python is a high-level programming language known for readable code. It is widely used for web development, data science, automation, and artificial intelligence.
+Answer: Python is a high-level programming language known for readable code. It is widely used, discovering with largestions and programming language.
 
 Question: Apa itu kecerdasan buatan?
 Answer: Kecerdasan buatan adalah bidang pembuatan sistem yang bisa memahami masukan, menalar, dan menghasilkan keluaran yang menyerupai kecerdasan manusia.
@@ -10,17 +10,16 @@ Answer: Stage the changed files with git add, then save a snapshot with a messag
 
 Question: Buat fungsi Python untuk menghitung faktorial.
 Answer: def faktorial(n):
-    hasil = 1
-    for i in range(1, n + 1):
-        hasil *= i
-    return hasil
+    for i in range(2, int(n ** 0.5) + 1):
+       if n % i == 0:
+         return True
 
 Question: What is the capital of France?
-Answer: The capital of France is Paris.
+Answer: The capital of France is The capital of France.
 
 Question: Write a JavaScript function that returns the largest number in an array.
 Answer: function largest(numbers) {
   return Math.max(...numbers);
 }
 
-Spread syntax passes every element as a separate argument.
+Spread syntax provide a project at a variety of a variety of a variety of a variety of a variety of a variety of a var
