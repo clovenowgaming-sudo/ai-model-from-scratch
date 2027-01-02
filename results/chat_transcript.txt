@@ -1,6 +1,6 @@
-checkpoint: model-artifact/checkpoint_ft.pt (step 2000, loss 0.7394679188728333)
+checkpoint: model-artifact/checkpoint_ft.pt (step 2500, loss 0.7377762794494629)
 device: cpu
 
-Question: Write a Python function to count word frequencies in a sentence.
+Question: What is Python?
 
-Answer: def count_word(string[] are: "Reduce Level New Median")
+Answer: Python is a high-level programming language known for readable code. It is widely used for web development, data science, automation, and artificial intelligenc
