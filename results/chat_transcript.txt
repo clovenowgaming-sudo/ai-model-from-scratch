@@ -1,6 +1,6 @@
 checkpoint: model-artifact/checkpoint_ft.pt (step 2500, loss 0.7377762794494629)
 device: cpu
 
-Question: What is Python?
+Question: Apa itu kecerdasan buatan?
 
-Answer: Python is a high-level programming language known for readable code. It is widely used for web development, data science, automation, and artificial intelligenc
+Answer: Kecerdasan buatan adalah bidang pembuatan sistem yang bisa memahami masukan, menalar, dan menghasilkan keluaran yang menyerupai kecerdasan manusia.
