@@ -1,6 +1,6 @@
 checkpoint: model-artifact/checkpoint_ft.pt (step 2500, loss 0.7377762794494629)
 device: cpu
 
-Question: Apa itu kecerdasan buatan?
+Question: How do I reverse a string in Python?
 
-Answer: Kecerdasan buatan adalah bidang pembuatan sistem yang bisa memahami masukan, menalar, dan menghasilkan keluaran yang menyerupai kecerdasan manusia.
+Answer: Use slicing with a step of -1: reversed_text = text[::-1]. For example, 'abc'[::-1] gives 'cba'.
