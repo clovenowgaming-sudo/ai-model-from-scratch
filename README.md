@@ -104,9 +104,13 @@ Di Ollama:
 
 ```dockerfile
 FROM ./model.gguf
-TEMPLATE """<|user|>
+TEMPLATE """{{ range .Messages }}<|{{ .Role }}|>
+{{ .Content }}
+{{ if eq .Role "assistant" }}<|endoftext|>
+
+{{ end }}{{ end }}{{ if not .Messages }}<|user|>
 {{ .Prompt }}
-<|assistant|>
+{{ end }}<|assistant|>
 """
 PARAMETER stop "<|endoftext|>"
 PARAMETER temperature 0.5
