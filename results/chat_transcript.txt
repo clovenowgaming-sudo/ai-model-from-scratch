@@ -1,7 +1,6 @@
-checkpoint: model-artifact/checkpoint_ft.pt (step 500, loss 0.817870020866394)
+checkpoint: model-artifact/checkpoint_ft.pt (step 2500, loss 0.7377762794494629)
 device: cpu
 
-Question: Write a Python function to count word frequencies in a sentence.
+Question: what is python
 
-Answer: def is_parameter(n):
-    return true
+Answer: Python is a populer of methodoly company that has been able to its populer of methodoly and object users to develop repeated content.
