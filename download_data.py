@@ -6,7 +6,8 @@ plus the TinyStories validation split and Shakespeare's complete works
 from Project Gutenberg appended to the same file.
 
 Code: source tarballs of major open-source projects (CPython, Go, Node,
-Ruby, Rust, Linux kernel, VS Code, Django, Kubernetes).
+Ruby, Rust, Linux kernel, VS Code, Django, Kubernetes, TypeScript,
+Spark, OpenJDK).
 Files with source-code extensions are extracted and
 concatenated into one text file, capped per repository so every language
 is represented. Increase the *_max_mb values for a much larger dataset;
@@ -49,6 +50,9 @@ CODE_REPOS = [
     ("microsoft", "vscode", "main"),
     ("django", "django", "main"),
     ("kubernetes", "kubernetes", "master"),
+    ("microsoft", "TypeScript", "main"),
+    ("apache", "spark", "master"),
+    ("openjdk", "jdk", "master"),
 ]
 
 CODE_EXTENSIONS = {

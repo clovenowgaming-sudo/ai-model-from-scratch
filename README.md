@@ -60,7 +60,8 @@ Bisa juga lewat tab Actions → pilih workflow → *Run workflow*.
   Project Gutenberg yang digabungkan ke file yang sama.
 - **Code multi-bahasa:** tarball source repo publik CPython (Python/C),
   Go (Go), Node (JavaScript/C++), Ruby (Ruby/C), Rust (Rust), Linux kernel
-  (C), VS Code (TypeScript/C++), Django (Python), dan Kubernetes (Go).
+  (C), VS Code (TypeScript/C++), Django (Python), Kubernetes (Go),
+  TypeScript (TypeScript), Spark (Scala/Java/Python), dan OpenJDK (Java/C++).
   File berekstensi source-code digabungkan per repo dengan cap kumulatif
   per-repo, supaya semua bahasa terwakili. Corpus dibaca training
   sebagai memmap dari disk, jadi file multi-GB tidak perlu muat di RAM.
@@ -159,3 +160,11 @@ python runner.py --model model.gguf --thinking max --question "What is Python?"
   dengan `--init-from` (`train.py`), atau pindahkan `train.py` ke
   mesin/self-hosted runner ber-GPU — script otomatis memakai CUDA bila
   tersedia.
+- Eksperimen ekspansi ~50 juta parameter: menaikkan `--n-layer` saat
+  `--init-from` menanam layer baru sebagai identitas persis (clone
+  layer terakhir, proyeksi residual dinolkan) sehingga checkpoint lama
+  termuat tanpa rusak, lalu dilatih lanjut. Hasilnya diukur dari
+  `results/metrics.json` run tersebut — bandingkan val loss-nya dengan
+  baseline 10,9 juta parameter (0,835) sebelum menyimpulkan model besar
+  memang lebih pintar; di CPU Actions, model yang jauh lebih besar
+  hanya kebagian sebagian kecil token latih per jamnya.

@@ -134,9 +134,46 @@ def main():
             ckpt = torch.load(args.init_from, map_location=device, weights_only=True)
         except Exception:
             ckpt = torch.load(args.init_from, map_location=device, weights_only=False)
-        model.load_state_dict(ckpt["model"])
-        print(f"initialised weights from {args.init_from} "
-              f"(previous step {ckpt.get('step')}, loss {ckpt.get('loss')})")
+        old_cfg = ckpt.get("config") or {}
+        if old_cfg.get("n_embd") not in (None, config.n_embd):
+            raise SystemExit(
+                f"checkpoint n_embd={old_cfg.get('n_embd')} != target "
+                f"n_embd={config.n_embd}; width expansion is not supported")
+        sd = ckpt["model"]
+        old_n_layer = int(old_cfg.get("n_layer", 0) or 0)
+        if old_n_layer <= 0:
+            idxs = [int(k.split(".")[2]) for k in sd if k.startswith("transformer.h.")]
+            old_n_layer = (max(idxs) + 1) if idxs else config.n_layer
+        if config.n_layer > old_n_layer:
+            # Depth expansion: new blocks copy the last trained block but
+            # with zeroed residual projections, so each new block is an
+            # exact identity at init and the loaded function is preserved.
+            expanded = dict(sd)
+            last_prefix = f"transformer.h.{old_n_layer - 1}."
+            for i in range(old_n_layer, config.n_layer):
+                new_prefix = f"transformer.h.{i}."
+                for k, v in sd.items():
+                    if k.startswith(last_prefix):
+                        expanded[new_prefix + k[len(last_prefix):]] = v.clone()
+                expanded[f"{new_prefix}attn.c_proj.weight"].zero_()
+                expanded[f"{new_prefix}mlp.c_proj.weight"].zero_()
+                bias_key = f"{new_prefix}mlp.c_proj.bias"
+                if bias_key in expanded:
+                    expanded[bias_key].zero_()
+            old_pos = sd["transformer.pos_emb.weight"]
+            if config.block_size > old_pos.shape[0]:
+                new_pos = old_pos.new_zeros((config.block_size, config.n_embd))
+                new_pos[:old_pos.shape[0]] = old_pos
+                new_pos[old_pos.shape[0]:] = old_pos[-1]
+                expanded["transformer.pos_emb.weight"] = new_pos
+            model.load_state_dict(expanded)
+            print(f"expanded depth {old_n_layer} -> {config.n_layer} layers "
+                  f"from {args.init_from} (previous step {ckpt.get('step')}, "
+                  f"loss {ckpt.get('loss')}); new blocks are identity-initialised")
+        else:
+            model.load_state_dict(sd)
+            print(f"initialised weights from {args.init_from} "
+                  f"(previous step {ckpt.get('step')}, loss {ckpt.get('loss')})")
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr,
                                   betas=(0.9, 0.95), weight_decay=0.1)
