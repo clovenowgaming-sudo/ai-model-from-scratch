@@ -1,6 +1,7 @@
 checkpoint: model-artifact/checkpoint_ft.pt (step 500, loss 0.817870020866394)
 device: cpu
 
-Question: How do I reverse a string in Python?
+Question: Write a Python function to count word frequencies in a sentence.
 
-Answer: Use slicing with a step of -1: reversed_text = text[::-1]. For example, 'abc'[::-1] gives 'cba'.
+Answer: def is_parameter(n):
+    return true
