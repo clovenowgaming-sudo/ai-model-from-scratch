@@ -45,7 +45,7 @@ jobs:
             --samples-out results_test/samples.txt
           python train.py --data-dir data_test \
             --init-from results_test/checkpoint.pt \
-            --steps 1 --batch-size 2 --block-size 128 \
+            --steps 1 --batch-size 2 --block-size 160 \
             --n-layer 3 --n-head 2 --n-embd 64 --lr 0.001 \
             --eval-interval 2 --log-interval 1 \
             --out results_test/checkpoint_expanded.pt \

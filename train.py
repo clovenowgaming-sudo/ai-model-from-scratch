@@ -144,10 +144,13 @@ def main():
         if old_n_layer <= 0:
             idxs = [int(k.split(".")[2]) for k in sd if k.startswith("transformer.h.")]
             old_n_layer = (max(idxs) + 1) if idxs else config.n_layer
-        if config.n_layer > old_n_layer:
-            # Depth expansion: new blocks copy the last trained block but
-            # with zeroed residual projections, so each new block is an
-            # exact identity at init and the loaded function is preserved.
+        old_pos = sd["transformer.pos_emb.weight"]
+        if config.n_layer > old_n_layer or config.block_size > old_pos.shape[0]:
+            # Expansion: new blocks copy the last trained block but with
+            # zeroed residual projections, so each new block is an exact
+            # identity at init and the loaded function is preserved.
+            # Positional rows beyond the old block size start as copies
+            # of the last trained row.
             expanded = dict(sd)
             last_prefix = f"transformer.h.{old_n_layer - 1}."
             for i in range(old_n_layer, config.n_layer):
@@ -160,14 +163,14 @@ def main():
                 bias_key = f"{new_prefix}mlp.c_proj.bias"
                 if bias_key in expanded:
                     expanded[bias_key].zero_()
-            old_pos = sd["transformer.pos_emb.weight"]
             if config.block_size > old_pos.shape[0]:
                 new_pos = old_pos.new_zeros((config.block_size, config.n_embd))
                 new_pos[:old_pos.shape[0]] = old_pos
                 new_pos[old_pos.shape[0]:] = old_pos[-1]
                 expanded["transformer.pos_emb.weight"] = new_pos
             model.load_state_dict(expanded)
-            print(f"expanded depth {old_n_layer} -> {config.n_layer} layers "
+            print(f"expanded depth {old_n_layer} -> {config.n_layer}, "
+                  f"block {old_pos.shape[0]} -> {config.block_size} "
                   f"from {args.init_from} (previous step {ckpt.get('step')}, "
                   f"loss {ckpt.get('loss')}); new blocks are identity-initialised")
         else:

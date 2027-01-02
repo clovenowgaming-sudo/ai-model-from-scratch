@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Chat — Model from Scratch</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:#0f141b; color:#e6edf3; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 4px 0 2px; }
+  .sub { color:#8b98a9; font-size: 14px; margin-bottom: 14px; }
+  #status { font-size: 13px; color:#8b98a9; margin: 10px 0; }
+  #status b.good { color:#3fb68b; } #status b.run { color:#d29922; } #status b.bad { color:#f85149; }
+  #log { display:flex; flex-direction:column; gap:10px; min-height:180px; }
+  .bubble { padding:10px 14px; border-radius:16px; max-width:88%; white-space:pre-wrap; word-break:break-word; line-height:1.45; }
+  .user { align-self:flex-end; background:#1f6feb; color:#fff; border-bottom-right-radius:4px; }
+  .assistant { align-self:flex-start; background:#212b36; border-bottom-left-radius:4px; }
+  .meta { font-size:12px; color:#8b98a9; margin-top:2px; }
+  form { margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+  .row { display:flex; gap:8px; }
+  input[type="text"], input[type="password"] { flex:1; padding:12px; border-radius:12px; border:1px solid #30363d; background:#0d1117; color:#e6edf3; font-size:16px; }
+  button { padding:12px 18px; border-radius:12px; border:0; background:#238636; color:#fff; font-size:16px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:wait; }
+  button.secondary { background:#212b36; border:1px solid #30363d; }
+  details { font-size:13px; color:#8b98a9; }
+  details input { width:100%; margin-top:6px; }
+  .note { font-size:12px; color:#8b98a9; line-height:1.5; margin-top:14px; }
+  a { color:#58a6ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI Chatbot — Model from Scratch</h1>
+  <div class="sub">Dijalankan oleh GitHub Actions runner. Halaman ini statis: pertanyaanmu memicu workflow chat, jawabannya muncul otomatis di sini.</div>
+  <div id="status">Memuat status…</div>
+  <div id="log"></div>
+  <form id="form">
+    <div class="row">
+      <input type="text" id="question" placeholder="Tanya sesuatu… mis. What is Python?" autocomplete="off" required>
+      <button type="submit" id="send">Kirim</button>
+    </div>
+    <details>
+      <summary>Token GitHub (opsional, untuk kirim langsung dari halaman ini)</summary>
+      <input type="password" id="token" placeholder="Fine-grained PAT: repo ini saja, izin Actions = read/write">
+      <div style="margin-top:6px">Token hanya disimpan di browser ini (localStorage) dan dipakai memanggil workflow dispatch. Tanpa token, tombol Kirim membuka halaman workflow untuk dijalankan manual — halaman tetap memantau dan menampilkan jawabannya otomatis.</div>
+    </details>
+    <div class="row">
+      <button type="button" class="secondary" id="manual">Buka workflow chat di GitHub ↗</button>
+      <button type="button" class="secondary" id="refresh">Muat jawaban terakhir</button>
+    </div>
+  </form>
+  <p class="note">
+    Setiap pertanyaan dijawab oleh satu run workflow <code>Chat Q&amp;A</code> memakai checkpoint fine-tune terakhir yang sukses.
+    Model ini adalah GPT kecil dari nol (byte-level): jawaban atas topik terlatihnya kuat, tetapi pertanyaan baru di luar data latihnya masih bisa keliru.
+    Doi membaca transkrip publik <code>results/chat_transcript.txt</code> dari repo.
+  </p>
+</div>
+<script>
+(function () {
+  var REPO = "clovenowgaming-sudo/ai-model-from-scratch";
+  var DEFAULT_RUN_ID = "53159585119";
+  var TRANSCRIPT_URL = "https://raw.githubusercontent.com/" + REPO + "/main/results/chat_transcript.txt";
+  var API = "https://api.github.com/repos/" + REPO;
+  var WORKFLOW_URL = "https://github.com/" + REPO + "/actions/workflows/chat.yml";
+
+  var logEl = document.getElementById("log");
+  var statusEl = document.getElementById("status");
+  var formEl = document.getElementById("form");
+  var inputEl = document.getElementById("question");
+  var tokenEl = document.getElementById("token");
+  var sendBtn = document.getElementById("send");
+
+  tokenEl.value = localStorage.getItem("pages_chat_token") || "";
+  tokenEl.addEventListener("change", function () {
+    if (tokenEl.value.trim()) localStorage.setItem("pages_chat_token", tokenEl.value.trim());
+    else localStorage.removeItem("pages_chat_token");
+  });
+
+  var lastTranscriptText = "";
+  var pendingQuestion = localStorage.getItem("pages_chat_pending") || "";
+
+  function setStatus(html) { statusEl.innerHTML = html; }
+  function bubble(cls, text) {
+    var d = document.createElement("div");
+    d.className = "bubble " + cls;
+    d.textContent = text;
+    logEl.appendChild(d);
+  }
+  function render(transcript) {
+    var m = transcript.match(/Question:\s*([\s\S]*?)\n\nAnswer:\s*([\s\S]*?)\s*$/);
+    logEl.innerHTML = "";
+    if (m) {
+      bubble("user", m[1].trim());
+      bubble("assistant", m[2].trim());
+    } else if (pendingQuestion) {
+      bubble("user", pendingQuestion);
+      bubble("assistant", "Menunggu jawaban dari runner…");
+    } else {
+      bubble("assistant", "Belum ada percakapan. Kirim pertanyaan dan jawaban dari runner akan muncul di sini.");
+    }
+    if (pendingQuestion && m && m[1].trim() === pendingQuestion) {
+      localStorage.removeItem("pages_chat_pending");
+      pendingQuestion = "";
+    }
+  }
+  async function fetchTranscript() {
+    try {
+      var r = await fetch(TRANSCRIPT_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      var text = await r.text();
+      if (text !== lastTranscriptText) { lastTranscriptText = text; render(text); }
+    } catch (e) { /* offline / rate limit: diam saja, coba lagi nanti */ }
+  }
+  async function latestRun(workflow) {
+    var r = await fetch(API + "/actions/workflows/" + workflow + "/runs?per_page=5", { cache: "no-store" });
+    if (!r.ok) throw new Error("GitHub API " + r.status);
+    var j = await r.json();
+    return (j.workflow_runs && j.workflow_runs[0]) || null;
+  }
+  async function refreshStatus() {
+    try {
+      var run = await latestRun("chat.yml");
+      if (!run) { setStatus("Belum ada run chat."); return null; }
+      var when = new Date(run.created_at).toLocaleString("id-ID");
+      if (run.status === "completed") {
+        setStatus("Run chat terakhir: <b class=\"" + (run.conclusion === "success" ? "good" : "bad") + "\">" +
+          run.conclusion + "</b> · " + when + " · <a href=\"" + run.html_url + "\" target=\"_blank\" rel=\"noopener\">lihat run</a>");
+      } else {
+        setStatus("Run chat <b class=\"run\">" + run.status + "</b> · " + when + " · <a href=\"" + run.html_url + "\" target=\"_blank\" rel=\"noopener\">lihat run</a>");
+      }
+      return run;
+    } catch (e) {
+      setStatus("Status tidak bisa dimuat (API GitHub mungkin rate-limit).");
+      return null;
+    }
+  }
+  async function resolveFinetuneRunId(token) {
+    try {
+      var r = await fetch(API + "/actions/workflows/finetune.yml/runs?status=success&per_page=1", { cache: "no-store" });
+      if (r.ok) {
+        var j = await r.json();
+        if (j.workflow_runs && j.workflow_runs[0]) return String(j.workflow_runs[0].id);
+      }
+    } catch (e) { /* fallback ke default */ }
+    return DEFAULT_RUN_ID;
+  }
+  async function dispatch(token, question, dispatchedAt) {
+    var runId = await resolveFinetuneRunId(token);
+    var r = await fetch(API + "/actions/workflows/chat.yml/dispatches", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        ref: "main",
+        inputs: {
+          question: question,
+          run_id: runId,
+          artifact_name: "finetuned-model",
+          max_tokens: "160",
+          temperature: "0.5",
+          repetition_penalty: "1.1"
+        }
+      })
+    });
+    if (!r.ok) throw new Error("Dispatch gagal (" + r.status + "): " + (await r.text()).slice(0, 300));
+    setStatus("Workflow dijalankan (model dari finetune run " + runId + "). Menunggu jawaban…");
+    pollUntilAnswered(dispatchedAt);
+  }
+  async function pollUntilAnswered(dispatchedAt) {
+    for (var i = 0; i < 60; i++) {
+      await new Promise(function (res) { setTimeout(res, 10000); });
+      var run = await refreshStatus();
+      await fetchTranscript();
+      if (run && run.status === "completed" && Date.parse(run.created_at) >= dispatchedAt - 60000) {
+        sendBtn.disabled = false;
+        return;
+      }
+    }
+    sendBtn.disabled = false;
+  }
+
+  formEl.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var q = inputEl.value.trim();
+    if (!q) return;
+    pendingQuestion = q;
+    localStorage.setItem("pages_chat_pending", q);
+    render(lastTranscriptText);
+    inputEl.value = "";
+    var token = tokenEl.value.trim();
+    if (!token) {
+      window.open(WORKFLOW_URL, "_blank", "noopener");
+      setStatus("Workflow dibuka di tab baru — jalankan dari sana dengan pertanyaan yang sama. Halaman ini akan menampilkan jawabannya otomatis.");
+      pollUntilAnswered(Date.now());
+      return;
+    }
+    sendBtn.disabled = true;
+    try {
+      await dispatch(token, q, Date.now());
+    } catch (e) {
+      sendBtn.disabled = false;
+      setStatus("<b class=\"bad\">Gagal:</b> " + e.message);
+    }
+  });
+  document.getElementById("manual").addEventListener("click", function () {
+    window.open(WORKFLOW_URL, "_blank", "noopener");
+  });
+  document.getElementById("refresh").addEventListener("click", function () {
+    fetchTranscript(); refreshStatus();
+  });
+
+  render("");
+  fetchTranscript();
+  refreshStatus();
+  setInterval(function () { fetchTranscript(); refreshStatus(); }, 30000);
+})();
+</script>
+</body>
+</html>

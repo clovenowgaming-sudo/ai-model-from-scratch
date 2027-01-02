@@ -85,6 +85,35 @@ def lr_at(step, warmup, steps, peak_lr):
     return peak_lr * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * t)))
 
 
+CODE_MARKERS = ("```", "def ", "function ", "class ", "import ",
+                "SELECT ", "return ", "console.log", "print(")
+
+
+def is_coding(instruction, response):
+    text = instruction + " " + response
+    return any(marker in text for marker in CODE_MARKERS)
+
+
+def augment_curated(records):
+    """Add surface variants (no punctuation, lowercase) of curated Q&A.
+
+    The byte-level model memorises exact phrasings, so teaching the same
+    answer under these variants makes chat robust to casing/punctuation
+    differences without changing the answer content.
+    """
+    out = []
+    for instruction, response in records:
+        stripped = instruction.strip().rstrip("?.!").strip()
+        lowered = instruction.lower()
+        lowered_stripped = lowered.strip().rstrip("?.!").strip()
+        seen = []
+        for variant in (instruction, stripped, lowered, lowered_stripped):
+            if variant and variant not in seen:
+                seen.append(variant)
+                out.append((variant, response))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--checkpoint", required=True, help="pretrained checkpoint.pt")
@@ -94,6 +123,8 @@ def main():
     ap.add_argument("--alpaca-file", default="data/alpaca.json")
     ap.add_argument("--curated-file", default="qa_data.jsonl")
     ap.add_argument("--curated-repeat", type=int, default=30)
+    ap.add_argument("--coding-repeat", type=int, default=1,
+                    help="oversample coding-related Alpaca records by this factor")
     ap.add_argument("--steps", type=int, default=400)
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--lr", type=float, default=5e-4)
@@ -112,7 +143,14 @@ def main():
           f"params={model.num_parameters() / 1e6:.2f}M block={block}")
 
     records = load_records(args.alpaca_file, "alpaca")
-    curated = load_records(args.curated_file, "curated")
+    curated_raw = load_records(args.curated_file, "curated")
+    curated = augment_curated(curated_raw)
+    print(f"curated augmented: {len(curated_raw)} -> {len(curated)} variants")
+    coding_records = [r for r in records if is_coding(*r)]
+    if args.coding_repeat > 1 and coding_records:
+        records += coding_records * (args.coding_repeat - 1)
+        print(f"coding oversample: {len(coding_records)} records "
+              f"x{args.coding_repeat}")
     records += curated * max(1, args.curated_repeat)
     rng.shuffle(records)
 
@@ -172,8 +210,11 @@ def main():
         "parameters": model.num_parameters(),
         "alpaca_records": len(load_records(args.alpaca_file, "alpaca (recount)"))
         if os.path.exists(args.alpaca_file) else 0,
+        "curated_raw_records": len(curated_raw),
         "curated_records": len(curated),
         "curated_repeat": args.curated_repeat,
+        "coding_records": len(coding_records),
+        "coding_repeat": args.coding_repeat,
         "usable_examples": len(encoded),
         "steps": args.steps,
         "batch_size": args.batch_size,

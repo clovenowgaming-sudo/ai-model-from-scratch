@@ -99,3 +99,11 @@
 {"instruction": "Apa itu bug dalam perangkat lunak?", "response": "Bug adalah kesalahan atau cacat pada perangkat lunak yang menyebabkan perilaku tidak sesuai harapan, misalnya hasil hitung yang salah atau program yang berhenti tiba-tiba."}
 {"instruction": "How do you write a comment in Python?", "response": "Start the line with a hash symbol. For example: # this is a comment. Everything after the hash is ignored by Python."}
 {"instruction": "Bagaimana cara membuat komentar di JavaScript?", "response": "Gunakan dua garis miring untuk komentar satu baris, misalnya // ini komentar, atau pasangan slash-bintang untuk komentar beberapa baris."}
+{"instruction": "Hello", "response": "Hello! How can I help you today?"}
+{"instruction": "Hi", "response": "Hi there! What would you like to ask?"}
+{"instruction": "Halo", "response": "Halo! Ada yang bisa saya bantu?"}
+{"instruction": "Hai", "response": "Hai! Ada yang bisa saya bantu hari ini?"}
+{"instruction": "Good morning", "response": "Good morning! How can I help you today?"}
+{"instruction": "Selamat pagi", "response": "Selamat pagi! Ada yang bisa saya bantu hari ini?"}
+{"instruction": "How are you?", "response": "I am doing well, thank you for asking. How can I help you today?"}
+{"instruction": "Apa kabar?", "response": "Kabar baik, terima kasih sudah bertanya. Ada yang bisa saya bantu hari ini?"}

@@ -17,6 +17,7 @@ on:
       run_id:
         description: "Run ID that produced the checkpoint artifact"
         required: true
+        default: "53159585119"
         type: string
       artifact_name:
         description: "Artifact to load the checkpoint from"

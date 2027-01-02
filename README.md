@@ -139,6 +139,20 @@ python runner.py --model checkpoint_ft.pt --thinking high --question "Apa itu Gi
 python runner.py --model model.gguf --thinking max --question "What is Python?"
 ```
 
+## GitHub Pages Chat
+
+`docs/index.html` adalah halaman chat statis (GitHub Pages, sumber
+`main` / `/docs`). Pages tidak bisa menjalankan inference — halaman
+memicu workflow `Chat Q&A` di runner lalu membaca
+`results/chat_transcript.txt` dan menampilkan jawabannya otomatis:
+
+- **Dengan token:** tempel fine-grained PAT khusus repo ini (izin
+  Actions read/write) — token hanya disimpan di browser
+  (`localStorage`) dan dipakai untuk `workflow_dispatch` memakai
+  checkpoint dari run fine-tune sukses terakhir.
+- **Tanpa token:** halaman membuka workflow di GitHub untuk dijalankan
+  manual, lalu memantau transkripnya sampai jawaban baru muncul.
+
 ## Skala & kemampuan — jujur soal batasnya
 
 - Run pretrain besar default (~11 juta parameter, context 384 byte,

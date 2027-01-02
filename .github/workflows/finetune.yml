@@ -24,9 +24,13 @@ on:
         required: true
         default: "0.0008"
       curated_repeat:
-        description: "Repeat factor for qa_data.jsonl"
+        description: "Repeat factor for qa_data.jsonl (after augmentation)"
         required: true
         default: "150"
+      coding_repeat:
+        description: "Oversample coding-related Alpaca records by this factor"
+        required: true
+        default: "1"
 
 permissions:
   contents: write
@@ -73,6 +77,7 @@ jobs:
           BATCH_SIZE: ${{ inputs.batch_size }}
           LR: ${{ inputs.lr }}
           CURATED_REPEAT: ${{ inputs.curated_repeat }}
+          CODING_REPEAT: ${{ inputs.coding_repeat }}
         run: |
           set -o pipefail
           mkdir -p results_finetune
@@ -85,6 +90,7 @@ jobs:
             --batch-size "$BATCH_SIZE" \
             --lr "$LR" \
             --curated-repeat "$CURATED_REPEAT" \
+            --coding-repeat "$CODING_REPEAT" \
             --out results_finetune/checkpoint_ft.pt \
             --metrics-out results_finetune/finetune_metrics.json \
             --samples-out results_finetune/chat_samples.txt 2>&1 | tee results_finetune/finetune.log
