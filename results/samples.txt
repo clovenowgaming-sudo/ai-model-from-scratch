@@ -2,7 +2,7 @@
 ===== prompt (english) =====
 Once upon a time, there was a little
 ----- generation -----
-Once upon a time, there was a little girl named Lily. She loved to play outside in the woods with her friends. One day, she went to the middle and saw a big fish that had a magic buzzing. The brave was so big and shocked it appeared. The brave decided to go on an adventure. But Molly came out from the outside and she was sad. Computed
+Once upon a time, there was a little boy named Timmy. Timmy loved to play in the park with his friends. One day, Timmy's mom said they were watching a big hug. Timmy and his friends quickly put his friends around and played in the band water. He said they had to be careful. Timmy spread the hug and hurried the hug he had to find the w
 
 ===== prompt (python) =====
 def fibonacci(n):
@@ -11,13 +11,12 @@ def fibonacci(n):
 ----- generation -----
 def fibonacci(n):
     # return the nth fibonacci number
-  # var node must be used to the fibonaccess of a missing the
-  # returned to use part or local collapser local.
-  # Collapser is not helplaced to whom the collapser local. A new error contains is the collapser contains in new home.
-  # Fibonaccessor is named to the new proto.
-  #
-
-  # Accesss that 
+    # return (return {0}/, number).
+    # Check are ended to be correctly consumed on an all node, assigned in [0]
+    # predefine
+    # The pattern all of the descripted in the performed being needed before
+    # "predefined("https://p" +
+    # program.each descripted predef to the performed on `pr
 
 ===== prompt (go) =====
 package main
@@ -32,23 +31,11 @@ package main
 import "fmt"
 
 func main() {
-    fmt.Println()
-    from "FMT.EMPTYPED" error
-}
+    fmt.Println("missing println(") = println("", pkt.NotStr("=", pkt.NotStr("println("") &"))"))")
+    fmt.Unimport "println("", pkt.NotStr("println("") = fmt.Unimport("println("", pkt.NotStr("println("/") &"))"))
 
-func any() {
-    fmt.Format()
-
-func main() {
-    fmt.Format() {
-          fmt.Format()
-    }
-
-func def testCases(c = new Change() {
-          fmt.Format("%s") {
-              fmt.Format()
-                   fmt.Format() {
-                      fmt.Format().core("ex
+    fmt.Reset("println("", intern("", pkt.NOTStr("println("/") &"))"))
+    fmt.Unimport("println("",
 
 ===== prompt (javascript) =====
 function greet(name) {
@@ -61,8 +48,5 @@ function greet(name) {
   return `Hello, ${name}!`;
 }
 
-console.log(const name = "apply");
-console.classCall(struct i2c_environment {
-    console.classCall(console.classCall(console.classCall(console.classCall(console.classCall(console.classCall))),
-     console.classCall(console.classCall(console.classCall(console.classCall(console.classCall(console.classCall))),
- 
+console.log(console.log, capacity='console.capacity},
+model instead.map(capacity='console.capacity='console.capacity='console.capacity='console.capacity='console.capacity='console.capacity='console.capacity='console.capacity='console.capacity='console.capacity='console.capacity='console.capacity='console.capaci

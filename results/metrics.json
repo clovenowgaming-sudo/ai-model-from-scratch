@@ -1,30 +1,30 @@
 {
   "config": {
     "vocab_size": 256,
-    "block_size": 384,
-    "n_layer": 28,
+    "block_size": 512,
+    "n_layer": 6,
     "n_head": 6,
     "n_embd": 384,
     "dropout": 0.0
   },
-  "parameters": 49888512,
-  "steps": 900,
-  "tokens_seen": 5529600,
-  "lr_peak": 0.0008,
-  "first_loss": 0.9896535873413086,
-  "final_train_loss": 0.9297559857368469,
-  "final_val_loss": 0.7791247010231018,
-  "best_val_loss": 0.7791247010231018,
-  "best_val_perplexity_bytes": 2.1795636604779456,
+  "parameters": 10933248,
+  "steps": 2000,
+  "tokens_seen": 16384000,
+  "lr_peak": 0.0005,
+  "first_loss": 1.6132537126541138,
+  "final_train_loss": 0.8321950435638428,
+  "final_val_loss": 0.6965581834316253,
+  "best_val_loss": 0.6965581834316253,
+  "best_val_perplexity_bytes": 2.006833653924178,
   "corpus_bytes": {
     "data/english.txt": 1944389035,
-    "data/code.txt": 3033063525
+    "data/code.txt": 3033123771
   },
-  "train_bytes": 4927678033,
-  "val_bytes": 49774527,
-  "elapsed_seconds": 15885.7,
-  "seconds_per_step": 17.651,
-  "tokens_per_second": 348.1,
+  "train_bytes": 4927737677,
+  "val_bytes": 49775129,
+  "elapsed_seconds": 11252.8,
+  "seconds_per_step": 5.626,
+  "tokens_per_second": 1456.0,
   "device": "cpu",
   "init_from": "init-artifact/checkpoint.pt"
 }
